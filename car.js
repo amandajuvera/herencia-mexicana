@@ -52,8 +52,13 @@
     const id = (t.dataset.youtube || "").trim();
     if (id) {
       video.classList.add("has-video");
-      video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
+      video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
         title="Luis Miguel — ${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      // ask the YouTube player to tell us when the song ends, so the CD moves on to the next track
+      const frame = video.querySelector("iframe");
+      frame.addEventListener("load", () =>
+        frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "car" }), "*")
+      );
     } else {
       // no video yet: the display still runs through the album, song by song
       video.classList.remove("has-video");
@@ -113,6 +118,15 @@
     });
   }
   eject.addEventListener("click", ejectDisc);
+
+  // song finished (YouTube player state 0) → next track, like a real CD
+  window.addEventListener("message", (e) => {
+    if (!/youtube/.test(e.origin) || !inside) return;
+    let data;
+    try { data = JSON.parse(e.data); } catch { return; }
+    const state = data?.event === "onStateChange" ? data.info : data?.info?.playerState;
+    if (state === 0) playTrack(current + 1);
+  });
 
   /* ---------- dragging the CD ---------- */
   let drag = null;
