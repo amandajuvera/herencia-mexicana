@@ -3,22 +3,21 @@
    ========================================================= */
 
 /* ============ Variables ============ */
-/* Palette taken from the cover photo: a colonial courtyard at dusk —
-   twilight blue, lantern gold, violet planter, stone gray. */
+/* Neutral palette pulled from the cover photo (the courtyard at dusk):
+   stucco and stone neutrals, twilight-blue ink, and the fern green as the accent. */
 :root {
-  --bg: #15172a;          /* cielo de noche */
-  --bg-alt: #1c1f36;      /* azul más claro */
-  --ink: #efe8dc;         /* luz de vela */
-  --muted: #a7a2b6;       /* piedra lila */
-  --line: #2d3150;
-  --accent: #e6c27a;      /* luz de farol */
-  --accent-soft: #2a2c48;
-  --violet: #5b4a99;      /* la jardinera morada */
-  --sky: #6f8ebc;         /* el cielo al atardecer */
+  --bg: #f4f2ee;          /* estuco claro */
+  --bg-alt: #e9e6e0;      /* piedra */
+  --ink: #1f2333;         /* azul de noche */
+  --muted: #6b6a72;       /* piedra gris */
+  --line: #d9d5ce;
+  --accent: #56693f;      /* el verde de los helechos */
+  --accent-soft: #e1e6d9;
+  --sky: #7d93b0;         /* el cielo al atardecer */
 
-  --footer-bg: #0f1120;
-  --footer-ink: #e4ddd1;
-  --footer-accent: #e6c27a;
+  --footer-bg: #1f2333;
+  --footer-ink: #e9e6e0;
+  --footer-accent: #a9b896;   /* verde helecho claro */
 
   --font-script: "Ballet", cursive;
   --font-serif: "Bodoni Moda", "Didot", Georgia, serif;
@@ -162,7 +161,7 @@ p { max-width: 65ch; }
   position: absolute;
   inset: 0;
   background: url("images/portada.jpg") center 45% / cover no-repeat;
-  opacity: 0.5;
+  opacity: 0.38;
 }
 .hero-title {
   position: relative;
@@ -174,9 +173,9 @@ p { max-width: 65ch; }
   color: var(--ink);
   -webkit-text-stroke: 1px var(--ink);
   text-shadow:
-    0 0 18px rgba(21, 23, 42, 0.9),
-    0 0 40px rgba(21, 23, 42, 0.8),
-    3px 4px 10px rgba(0, 0, 0, 0.5);
+    0 0 18px rgba(244, 242, 238, 0.95),
+    0 0 40px rgba(244, 242, 238, 0.85),
+    3px 4px 8px rgba(0, 0, 0, 0.25);
 }
 .hero-title span { display: block; word-spacing: 0.15em; }
 .hero-title span:first-child { font-size: clamp(4.2rem, 13vw, 9rem); }

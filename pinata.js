@@ -290,7 +290,7 @@
   }
 
   /* ---------- Candy ---------- */
-  const COLORS = ["#5b4a99", "#e6c27a", "#f6efe4", "#6f8ebc", "#c9ccd3"];
+  const COLORS = ["#56693f", "#7d93b0", "#f6efe4", "#a9b896", "#c9ccd3"];
   function candySVG(color, round) {
     if (round) {
       return `<svg viewBox="0 0 34 20"><circle cx="17" cy="10" r="8" fill="${color}" stroke="#1c1a18" stroke-width="1"/>
