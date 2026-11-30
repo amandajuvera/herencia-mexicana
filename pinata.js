@@ -4,6 +4,14 @@
    ========================================================= */
 (() => {
   const HITS_TO_BREAK = 7;
+
+  // Difficulty knobs — raise them to make it even harder
+  const PULL = 0.0065;         // how hard the rope yanks toward the next spot
+  const DAMP = 0.93;           // lower = snappier
+  const RETARGET = [350, 900]; // ms between yanks (min, max)
+  const DODGE_RADIUS = 1.0;    // × piñata width: how close the stick can get before it dodges
+  const DODGE_FORCE = 16;
+  const DODGE_COOLDOWN = 450;  // ms
   const NS = "http://www.w3.org/2000/svg";
   // With "reduce motion" turned on, it still moves (that's the game), just slower and gentler.
   const reduced = window.REDUCED_MOTION;
@@ -95,7 +103,7 @@
 
   function draw() {
     // the hand pulling the rope leads the piñata a little
-    const lead = Math.max(-140, Math.min(140, vx * 12));
+    const lead = Math.max(-160, Math.min(160, vx * 7));
     const ancX = ax + lead;
     const theta = Math.atan2(ancX - ax, Math.max(ay, 1));
     box.style.transform = `translate(${ax - offX}px, ${ay - offY}px) rotate(${theta}rad)`;
@@ -112,12 +120,12 @@
     if (!broken) {
       if (now > nextPick) {
         pickTarget();
-        nextPick = now + (1100 + Math.random() * 1700) / SPEED;
+        nextPick = now + (RETARGET[0] + Math.random() * (RETARGET[1] - RETARGET[0])) / SPEED;
       }
-      vx += (tx - ax) * 0.0022 * SPEED * f;
-      vy += (ty - ay) * 0.0022 * SPEED * f;
-      vx *= Math.pow(0.955, f);
-      vy *= Math.pow(0.955, f);
+      vx += (tx - ax) * PULL * SPEED * f;
+      vy += (ty - ay) * PULL * SPEED * f;
+      vx *= Math.pow(DAMP, f);
+      vy *= Math.pow(DAMP, f);
       ax += vx * f;
       ay += vy * f;
       // keep it on screen (bounce softly off the sides)
@@ -157,6 +165,29 @@
   });
   stage.addEventListener("pointerleave", () => stick.classList.remove("show"));
 
+  /* ---------- Dodge: it jerks away when the stick gets close ---------- */
+  let lastDodge = 0;
+  stage.addEventListener("pointermove", (e) => {
+    if (broken || ay < 0) return;
+    const now = performance.now();
+    if (now - lastDodge < DODGE_COOLDOWN) return;
+    const r = stage.getBoundingClientRect();
+    const px = e.clientX - r.left, py = e.clientY - r.top;
+    const bx = ax, by = ay + ((BODY.y - ATTACH.y) / VB.h) * bh;   // body center
+    const dx = bx - px, dy = by - py;
+    const dist = Math.hypot(dx, dy) || 1;
+    if (dist > bw * DODGE_RADIUS) return;
+    if (Math.random() < 0.25) return;            // sometimes it doesn't react in time
+    lastDodge = now;
+    vx += (dx / dist) * DODGE_FORCE * SPEED;
+    vy += (dy / dist) * DODGE_FORCE * 0.6 * SPEED;
+    // and the "person on the rope" keeps pulling that way
+    const b = bounds();
+    tx = Math.max(b.minX, Math.min(b.maxX, bx + (dx / dist) * W * 0.4));
+    ty = Math.max(b.minY, Math.min(b.maxY, ay + (dy / dist) * H * 0.25));
+    nextPick = now + 500;
+  });
+
   function swingStick() {
     if (reduced) return;
     stick.querySelector("svg").animate(
@@ -185,9 +216,9 @@
 
     // knock it away from where it was hit
     const dir = e ? Math.sign(ax - (e.clientX - stage.getBoundingClientRect().left)) || 1 : (Math.random() < 0.5 ? -1 : 1);
-    vx += dir * (7 + Math.random() * 6);
-    vy -= 3 + Math.random() * 4;
-    nextPick = performance.now() + 500; // and the "person on the rope" pulls it somewhere new
+    vx += dir * (12 + Math.random() * 8);
+    vy -= 5 + Math.random() * 5;
+    nextPick = performance.now() + 250; // and the "person on the rope" pulls it somewhere new
   }
 
   function addCrack() {
