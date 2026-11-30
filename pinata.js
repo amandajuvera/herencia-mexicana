@@ -11,8 +11,8 @@
   const RETARGET = [180, 480]; // ms between yanks (min, max)
   const DODGE_RADIUS = 2.2;    // × piñata width: how close the stick can get before it dodges
   const DODGE_FORCE = 26;
-  const DODGE_COOLDOWN = 220;  // ms
-  const SLEEPY = 0.03;         // chance it doesn't react in time (your only hope)
+  const DODGE_COOLDOWN = 120;  // ms
+  const SLEEPY = 0.015;        // chance it doesn't react in time (your only hope)
   const NS = "http://www.w3.org/2000/svg";
   // With "reduce motion" turned on, it still moves (that's the game), just slower and gentler.
   const reduced = window.REDUCED_MOTION;
@@ -131,7 +131,7 @@
       vx *= Math.pow(DAMP, f);
       vy *= Math.pow(DAMP, f);
       // speed limit keeps it fast but smooth (no teleporting)
-      const sp = Math.hypot(vx, vy), MAX = 26;
+      const sp = Math.hypot(vx, vy), MAX = 34;
       if (sp > MAX) { vx *= MAX / sp; vy *= MAX / sp; }
       ax += vx * f;
       ay += vy * f;
@@ -186,12 +186,18 @@
     if (dist > bw * DODGE_RADIUS) return;
     if (Math.random() < SLEEPY) return;          // sometimes it doesn't react in time
     lastDodge = now;
-    vx += (dx / dist) * DODGE_FORCE * SPEED;
-    vy += (dy / dist) * DODGE_FORCE * 0.6 * SPEED;
+    let ux = dx / dist, uy = dy / dist;
+    // don't get cornered against a wall: escape up/down and swing back past the stick
+    if ((bx < W * 0.22 && ux < 0) || (bx > W * 0.78 && ux > 0)) {
+      ux = -ux * 0.8;
+      uy = py > by ? -1 : 1;
+    }
+    vx += ux * DODGE_FORCE * SPEED;
+    vy += uy * DODGE_FORCE * 0.6 * SPEED;
     // and the "person on the rope" keeps pulling that way
     const b = bounds();
-    tx = Math.max(b.minX, Math.min(b.maxX, bx + (dx / dist) * W * 0.4));
-    ty = Math.max(b.minY, Math.min(b.maxY, ay + (dy / dist) * H * 0.25));
+    tx = Math.max(b.minX, Math.min(b.maxX, bx + ux * W * 0.45));
+    ty = Math.max(b.minY, Math.min(b.maxY, ay + uy * H * 0.3));
     nextPick = now + 500;
   });
 
@@ -207,7 +213,8 @@
   stage.addEventListener("pointerdown", (e) => {
     if (e.target.closest(".party-cue")) return;
     swingStick();
-    if (!broken && e.target.closest("#pinataHit")) hit(e);
+    // only the round body counts — the cones are just for show
+    if (!broken && (e.target.closest("#bodyL") || e.target.closest("#bodyR") || e.target.closest("#cracks"))) hit(e);
   });
   // keyboard: Tab to the piñata, then Enter or Space
   box.addEventListener("keydown", (e) => {
