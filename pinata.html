@@ -9,36 +9,73 @@
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .pinata-stage {
-      height: clamp(420px, 68vh, 560px);
-      background:
-        radial-gradient(ellipse at 50% 0%, var(--bg) 0%, transparent 70%),
-        var(--bg-alt);
+    /* ===== Fiesta: the whole first screen is the party ===== */
+    .party {
+      position: relative;
+      height: max(560px, calc(100svh - var(--header-h)));
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
     @media (hover: hover) and (pointer: fine) {
-      .pinata-stage { cursor: none; }
+      .party { cursor: none; }
+      .party .party-bar, .party .party-bar * { cursor: auto; }
     }
-    /* Floor line */
-    .pinata-stage::after {
-      content: "";
+    .party-title {
+      position: absolute;
+      inset: 0 0 auto;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .party-title .page-title { opacity: 0.9; }
+
+    .rope-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.8s ease;
+    }
+    .pinata-box {
+      position: absolute;
+      left: 0; top: 0;
+      width: clamp(170px, 24vw, 300px);
+      z-index: 2;
+      will-change: transform;
+    }
+    .pinata-box svg { display: block; width: 100%; overflow: visible; }
+    .pinata-box .piece { transform-box: fill-box; transform-origin: center; }
+
+    /* floor + controls */
+    .party-floor {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: 18%;
-      background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.04));
+      height: 96px;
       border-top: 1px solid var(--line);
-      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.03), transparent);
+      z-index: 0;
     }
-    #pinata {
+    .party-bar {
       position: absolute;
       left: 50%;
-      top: 0;
-      width: min(380px, 80%);
+      bottom: 1.1rem;
       transform: translateX(-50%);
-      overflow: visible;
+      width: min(var(--max), 100% - 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      z-index: 4;
     }
-    #pinata .piece { transform-box: fill-box; transform-origin: center; }
-    #swing { transform-box: view-box; transform-origin: 200px 0px; }
-    #pinata .hit { cursor: inherit; }
+    .party-bar .game-status { font-size: 1.05rem; }
+    .party-bar .skip-game { margin: 0; }
 
     .stick {
       position: absolute;
@@ -49,7 +86,6 @@
       z-index: 5;
       opacity: 0;
       transition: opacity 0.15s ease;
-      transform-origin: 13px 4px;          /* the tip = cursor point */
     }
     .stick.show { opacity: 1; }
     .stick svg { display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
@@ -63,27 +99,36 @@
       z-index: 3;
     }
     .candy svg { width: 100%; height: 100%; display: block; overflow: visible; }
-
     .music-btn[aria-pressed="false"] { opacity: 0.6; }
+
+    @media (max-width: 600px) {
+      .party-floor { height: 130px; }
+      .party-bar { justify-content: center; text-align: center; bottom: 0.9rem; }
+      .party-bar .game-actions { justify-content: center; }
+      .party-bar .long { display: none; }
+    }
   </style>
 </head>
 <body>
   <div data-include="header"></div>
 
   <main id="main">
-    <header class="page-hero">
-      <h1 class="page-title">La piñata</h1>
-      <p class="page-sub">Dale, dale, dale…</p>
-    </header>
+    <!-- ===== La fiesta ===== -->
+    <section class="party" id="stage" aria-label="Rompe la piñata">
+      <div class="party-floor" aria-hidden="true"></div>
 
-    <!-- ===== Juego ===== -->
-    <section class="container" aria-labelledby="juego-titulo">
-      <h2 id="juego-titulo" class="visually-hidden">Rompe la piñata</h2>
+      <div class="party-title">
+        <h1 class="page-title">La piñata</h1>
+        <p class="page-sub">Dale, dale, dale…</p>
+      </div>
 
-      <div class="stage pinata-stage" id="stage">
-        <svg id="pinata" viewBox="0 0 400 420" aria-hidden="true">
+      <svg class="rope-layer" id="ropeLayer" aria-hidden="true">
+        <line id="rope" stroke="#1c1a18" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+
+      <div class="pinata-box" id="pinataBox" aria-hidden="true">
+        <svg id="pinata" viewBox="30 40 340 350">
           <defs>
-            <!-- Cone stripes: rose / cream / green -->
             <linearGradient id="coneStripes" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0"    stop-color="#b77f8b"/>
               <stop offset="0.34" stop-color="#b77f8b"/>
@@ -95,8 +140,6 @@
             <clipPath id="bodyClip"><circle cx="200" cy="215" r="78"/></clipPath>
             <clipPath id="clipL"><rect x="0" y="0" width="200" height="420"/></clipPath>
             <clipPath id="clipR"><rect x="200" y="0" width="200" height="420"/></clipPath>
-
-            <!-- One cone, pointing up, origin at the body's center -->
             <g id="cone">
               <path d="M-26 -62 L0 -150 L26 -62 Z" fill="url(#coneStripes)" stroke="#1c1a18" stroke-width="1.2" stroke-linejoin="round"/>
               <path d="M-17.7 -90 H17.7 M-9.5 -118 H9.5" stroke="#1c1a18" stroke-opacity=".3" stroke-dasharray="1.5 2.5"/>
@@ -106,8 +149,6 @@
                 <path d="M0 -150 l7 -17"  stroke="#b77f8b"/>
               </g>
             </g>
-
-            <!-- Body with fringe bands -->
             <g id="bodyArt">
               <circle cx="200" cy="215" r="78" fill="#f6efe4"/>
               <g clip-path="url(#bodyClip)">
@@ -122,46 +163,38 @@
               <circle cx="200" cy="215" r="78" fill="none" stroke="#1c1a18" stroke-width="1.4"/>
             </g>
           </defs>
-
-          <g id="swing">
-            <!-- Rope -->
-            <path d="M200 0 V140" stroke="#1c1a18" stroke-width="1.6"/>
-
-            <g class="hit" id="pinataHit">
-              <!-- 7 cones (angles set in pinata.js) -->
-              <g id="cones"></g>
-              <g class="piece" id="bodyL" clip-path="url(#clipL)"><use href="#bodyArt"/></g>
-              <g class="piece" id="bodyR" clip-path="url(#clipR)"><use href="#bodyArt"/></g>
-              <g id="cracks" fill="none" stroke="#1c1a18" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></g>
-            </g>
+          <g class="hit" id="pinataHit">
+            <g id="cones"></g>
+            <g class="piece" id="bodyL" clip-path="url(#clipL)"><use href="#bodyArt"/></g>
+            <g class="piece" id="bodyR" clip-path="url(#clipR)"><use href="#bodyArt"/></g>
+            <g id="cracks" fill="none" stroke="#1c1a18" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></g>
           </g>
         </svg>
-
-        <!-- Stick that follows the mouse -->
-        <div class="stick" id="stick" aria-hidden="true">
-          <svg viewBox="0 0 26 170">
-            <defs>
-              <pattern id="ribbon" width="26" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-                <rect width="26" height="22" fill="#f6efe4"/>
-                <rect width="26" height="7" fill="#2f5d50"/>
-                <rect y="11" width="26" height="5" fill="#b77f8b"/>
-              </pattern>
-            </defs>
-            <rect x="7" y="2" width="12" height="166" rx="6" fill="url(#ribbon)" stroke="#1c1a18" stroke-width="1.2"/>
-            <path d="M7 148h12" stroke="#1c1a18" stroke-width="1"/>
-          </svg>
-        </div>
       </div>
 
-      <div class="game-bar">
-        <p class="game-status" id="status" aria-live="polite">Haz clic en la piñata para pegarle.</p>
+      <div class="stick" id="stick" aria-hidden="true">
+        <svg viewBox="0 0 26 170">
+          <defs>
+            <pattern id="ribbon" width="26" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+              <rect width="26" height="22" fill="#f6efe4"/>
+              <rect width="26" height="7" fill="#2f5d50"/>
+              <rect y="11" width="26" height="5" fill="#b77f8b"/>
+            </pattern>
+          </defs>
+          <rect x="7" y="2" width="12" height="166" rx="6" fill="url(#ribbon)" stroke="#1c1a18" stroke-width="1.2"/>
+          <path d="M7 148h12" stroke="#1c1a18" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="party-bar">
+        <p class="game-status" id="status" aria-live="polite">¡Pégale a la piñata!</p>
         <div class="game-actions">
           <button class="btn small solid" id="hitBtn">Pegarle</button>
           <button class="btn small music-btn" id="musicBtn" aria-pressed="true">♪ Música</button>
           <button class="btn small" id="resetBtn" hidden>Colgar otra</button>
+          <a href="#texto" class="btn small"><span class="long">Saltar al texto&nbsp;</span>↓</a>
         </div>
       </div>
-      <a href="#texto" class="skip-game">Saltar al texto ↓</a>
 
       <!-- Record yourself or your family singing "Dale, dale, dale" and save it here -->
       <audio id="song" src="audio/dale-dale-dale.mp3" preload="none" loop></audio>
