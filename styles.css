@@ -169,7 +169,7 @@ p { max-width: 65ch; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url("images/calle.jpg") center 40% / cover no-repeat;
+  background: url("images/portada.jpg") center 45% / cover no-repeat;
   opacity: 0.3;
 }
 .hero-title {

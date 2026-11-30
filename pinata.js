@@ -3,15 +3,16 @@
    gets pulled around like at a party. Hit it until it breaks.
    ========================================================= */
 (() => {
-  const HITS_TO_BREAK = 7;
+  const HITS_TO_BREAK = 10;
 
   // Difficulty knobs — raise them to make it even harder
-  const PULL = 0.0065;         // how hard the rope yanks toward the next spot
-  const DAMP = 0.93;           // lower = snappier
-  const RETARGET = [350, 900]; // ms between yanks (min, max)
-  const DODGE_RADIUS = 1.0;    // × piñata width: how close the stick can get before it dodges
-  const DODGE_FORCE = 16;
-  const DODGE_COOLDOWN = 450;  // ms
+  const PULL = 0.011;          // how hard the rope yanks toward the next spot
+  const DAMP = 0.9;            // lower = snappier
+  const RETARGET = [180, 480]; // ms between yanks (min, max)
+  const DODGE_RADIUS = 2.2;    // × piñata width: how close the stick can get before it dodges
+  const DODGE_FORCE = 26;
+  const DODGE_COOLDOWN = 220;  // ms
+  const SLEEPY = 0.03;         // chance it doesn't react in time (your only hope)
   const NS = "http://www.w3.org/2000/svg";
   // With "reduce motion" turned on, it still moves (that's the game), just slower and gentler.
   const reduced = window.REDUCED_MOTION;
@@ -177,7 +178,7 @@
     const dx = bx - px, dy = by - py;
     const dist = Math.hypot(dx, dy) || 1;
     if (dist > bw * DODGE_RADIUS) return;
-    if (Math.random() < 0.25) return;            // sometimes it doesn't react in time
+    if (Math.random() < SLEEPY) return;          // sometimes it doesn't react in time
     lastDodge = now;
     vx += (dx / dist) * DODGE_FORCE * SPEED;
     vy += (dy / dist) * DODGE_FORCE * 0.6 * SPEED;

@@ -83,7 +83,7 @@
 
     jarAnim = jar.animate(
       [{ transform: "rotate(0deg)" }, { transform: "rotate(118deg)" }],
-      { duration: reduced ? 1 : 550, easing: "cubic-bezier(.5,0,.3,1.3)", fill: "forwards" }
+      { duration: reduced ? 1 : 320, easing: "cubic-bezier(.5,0,.3,1.3)", fill: "forwards" }
     );
 
     jarAnim.finished.then(() => {
@@ -125,8 +125,8 @@
 
   // spill by itself the first time the table is on screen
   new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting) { setTimeout(spill, 700); obs.disconnect(); }
-  }, { threshold: 0.4 }).observe(stage);
+    if (entries[0].isIntersecting) { setTimeout(spill, 120); obs.disconnect(); }
+  }, { threshold: 0.1 }).observe(stage);
 
   /* ---------- Position helpers (stored as % so it survives resizing) ---------- */
   function setPos(b, x, y) {
@@ -255,7 +255,7 @@
     if (goodDone === goodTotal && badDone === badTotal) {
       status.textContent = "¡Listo!";
       // start over by itself: jar stands back up and spills again
-      setTimeout(() => { setup(); setTimeout(spill, 900); }, 3500);
+      setTimeout(() => { setup(); setTimeout(spill, 300); }, 3000);
     }
   }
 

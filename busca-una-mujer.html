@@ -7,58 +7,164 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796073348">
+  <link rel="stylesheet" href="styles.css?v=1796073786">
   <style>
-    .cd-hero {
-      background: radial-gradient(ellipse 60% 70% at 50% 0%, #2a2a2e 0%, transparent 70%);
-    }
-    .cd-hero .page-title { text-shadow: 0 0 30px rgba(255, 255, 255, 0.15); }
-
-    /* ---------- The CD ---------- */
-    .cd-wrap { display: grid; place-items: center; gap: 1rem; }
-    .cd {
-      --size: min(340px, 78vw);
+    /* ================= The car (first screen) ================= */
+    .car-wrap {
       position: relative;
-      width: var(--size);
+      min-height: max(520px, calc(100svh - var(--header-h)));
+      display: grid;
+      place-items: center;
+      background: #0e0e12;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    /* Everything inside .car is placed in % of a 1200 × 760 scene */
+    .car {
+      position: relative;
+      width: min(100%, calc((100svh - var(--header-h)) * 1200 / 760));
+      aspect-ratio: 1200 / 760;
+    }
+    .car > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .car .front { pointer-events: none; z-index: 3; }
+
+    .road-dash { animation: drive 0.9s linear infinite; }
+    @keyframes drive { to { stroke-dashoffset: -60; } }
+    .star { animation: twinkle 3s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: 0.3; } }
+
+    /* title in the sky */
+    .car-title {
+      position: absolute;
+      left: 0; right: 0;
+      top: 19%;
+      text-align: center;
+      color: #f1ede6;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .car-title .page-title { font-size: clamp(2.2rem, 6.5vw, 5.5rem); text-shadow: 0 0 24px rgba(0,0,0,.5); }
+    .car-title .page-sub { color: #cfc9d6; font-size: clamp(0.85rem, 1.6vw, 1.15rem); }
+    .car.playing .car-title { opacity: 0; }
+
+    /* the music video shows up in the windshield */
+    .car-video {
+      position: absolute;
+      left: calc(360 / 1200 * 100%);
+      top: calc(100 / 760 * 100%);
+      width: calc(480 / 1200 * 100%);
+      aspect-ratio: 16 / 9;
+      z-index: 2;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(183, 127, 139, 0.35);
+    }
+    .car.playing .car-video.has-video { opacity: 1; pointer-events: auto; }
+    .car-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* stereo display */
+    .lcd {
+      position: absolute;
+      left: calc(522 / 1200 * 100%);
+      top: calc(467 / 760 * 100%);
+      width: calc(216 / 1200 * 100%);
+      height: calc(42 / 760 * 100%);
+      z-index: 2;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      font: 500 clamp(7px, 1.15vw, 14px) / 1 ui-monospace, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.12em;
+      color: #cfe0ff;
+      text-shadow: 0 0 6px rgba(160, 190, 255, 0.8);
+      pointer-events: none;
+    }
+    .lcd span { white-space: nowrap; padding-left: 6%; }
+    .lcd.scroll span { animation: marquee 9s linear infinite; padding-left: 100%; }
+    @keyframes marquee { to { transform: translateX(-100%); } }
+
+    .slot-glow {
+      position: absolute;
+      left: calc(518 / 1200 * 100%);
+      top: calc(436 / 760 * 100%);
+      width: calc(224 / 1200 * 100%);
+      height: calc(16 / 760 * 100%);
+      border-radius: 6px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 0 18px 4px rgba(207, 224, 255, 0.7);
+      transition: opacity 0.2s ease;
+    }
+    .car.near-slot .slot-glow { opacity: 1; }
+
+    .eject {
+      position: absolute;
+      left: calc(704 / 1200 * 100%);
+      top: calc(520 / 760 * 100%);
+      width: calc(40 / 1200 * 100%);
+      height: calc(26 / 760 * 100%);
+      z-index: 2;
+      border: 1px solid #4a4a55;
+      border-radius: 4px;
+      background: #1c1c22;
+      color: #cfd2da;
+      font-size: clamp(7px, 1vw, 12px);
+      cursor: pointer;
+      padding: 0;
+    }
+    .eject:hover { background: #26262e; }
+
+    /* the CD you pick up */
+    .disc {
+      position: absolute;
+      left: calc(1000 / 1200 * 100%);
+      top: calc(610 / 760 * 100%);
+      width: calc(150 / 1200 * 100%);
       aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      z-index: 4;
       border: 0;
       padding: 0;
       border-radius: 50%;
-      cursor: pointer;
-      /* iridescent data side (cool tones only) */
+      cursor: grab;
+      touch-action: none;
       background:
-        radial-gradient(circle, transparent 0 17%, rgba(255,255,255,.35) 17.5% 18%, transparent 18.5%),
-        conic-gradient(from 20deg,
-          #d9dbe0, #b9c7e6, #d9dbe0, #c8b8e0, #e6e8ec,
-          #a9d6cf, #d9dbe0, #e2bfd0, #d9dbe0, #b9c7e6, #d9dbe0);
-      box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.6),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-      animation: spin 4s linear infinite;
-      animation-play-state: paused;
+        radial-gradient(circle, #0b0b0e 0 8%, rgba(255,255,255,.12) 8.5% 30%, transparent 30.5%),
+        conic-gradient(from 20deg, #d9dbe0, #b9c7e6, #d9dbe0, #c8b8e0, #e6e8ec, #a9d6cf, #d9dbe0, #e2bfd0, #d9dbe0, #b9c7e6, #d9dbe0);
+      box-shadow: 0 10px 25px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.3);
     }
-    .cd.playing { animation-play-state: running; }
-    /* clear plastic hub + hole */
-    .cd::before {
-      content: "";
-      position: absolute;
-      inset: 33%;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--bg) 0 30%, rgba(255,255,255,.12) 31% 100%);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.3);
-    }
-    /* light glare that stays still while the disc turns */
-    .cd-glare {
+    .disc::after {               /* little label printed on the hub */
+      content: "BUSCA UNA MUJER";
       position: absolute;
       inset: 0;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(255,255,255,.45) 0%, transparent 35%, transparent 65%, rgba(255,255,255,.2) 100%);
-      pointer-events: none;
+      display: grid;
+      place-items: center;
+      padding-top: 42%;
+      font: 500 clamp(4px, 0.55vw, 8px) / 1 var(--font-sans);
+      letter-spacing: 0.15em;
+      color: rgba(20, 20, 24, 0.7);
     }
-    .cd-holder { position: relative; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .cd-hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .disc.dragging { cursor: grabbing; }
+    .disc.inside { visibility: hidden; }
+    .disc:focus-visible { outline: 2px solid #cfe0ff; outline-offset: 4px; }
 
+    .car-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 0.75rem; z-index: 5; color: #8d8a95; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .road-dash, .star { animation: none; }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .car-wrap { min-height: 0; padding: 2rem 0 3rem; }
+      .car { width: 100%; }
+    }
+
+    /* ================= Below the car ================= */
     .tracklist {
       columns: 2;
       column-gap: 2.5rem;
@@ -69,61 +175,151 @@
     .tracklist li.fav { color: var(--accent); }
     .tracklist li.fav::after { content: " ★"; }
     @media (max-width: 520px) { .tracklist { columns: 1; } }
-
-    .song-card { border: 1px solid var(--line); background: var(--bg-alt); padding: clamp(1.25rem, 3vw, 2rem); }
-    .song-meta {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      gap: 0.5rem 1rem; margin-top: 1rem; font-size: 0.9rem; color: var(--muted);
-    }
-    .song-meta strong { color: var(--ink); font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; }
   </style>
 </head>
 <body class="theme-noche">
   <div data-include="header"></div>
 
   <main id="main">
-    <header class="page-hero cd-hero">
-      <h1 class="page-title">Busca una mujer</h1>
-      <p class="page-sub">El CD de Luis Miguel · 1988</p>
-    </header>
+    <!-- ===== En el carro ===== -->
+    <section class="car-wrap" aria-label="Pon el CD en el carro">
+      <div class="car" id="car">
 
-    <!-- ===== CD + texto ===== -->
-    <section class="block">
-      <div class="container split">
-        <div class="cd-wrap">
-          <div class="cd-holder">
-            <button class="cd" id="cd" aria-pressed="false" aria-label="Girar el disco"></button>
-            <span class="cd-glare" aria-hidden="true"></span>
-          </div>
-          <p class="cd-hint">Toca el disco para ponerlo a girar.</p>
+        <!-- back layer: sky, road, dashboard, stereo -->
+        <svg viewBox="0 0 1200 760" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0d1226"/>
+              <stop offset="0.45" stop-color="#262248"/>
+              <stop offset="0.75" stop-color="#5a3f6e"/>
+              <stop offset="1" stop-color="#a7748a"/>
+            </linearGradient>
+            <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#202027"/>
+              <stop offset="1" stop-color="#111115"/>
+            </linearGradient>
+            <clipPath id="windshield">
+              <path d="M90 60 Q600 18 1110 60 L1160 400 L40 400 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- car body / roof -->
+          <rect width="1200" height="760" fill="#0e0e12"/>
+
+          <!-- the view through the windshield -->
+          <g clip-path="url(#windshield)">
+            <rect width="1200" height="400" fill="url(#sky)"/>
+            <g fill="#fff">
+              <circle class="star" cx="180" cy="110" r="1.6"/>
+              <circle class="star" cx="320" cy="80"  r="1.2" style="animation-delay:.6s"/>
+              <circle class="star" cx="460" cy="140" r="1.4" style="animation-delay:1.2s"/>
+              <circle class="star" cx="760" cy="95"  r="1.6" style="animation-delay:.3s"/>
+              <circle class="star" cx="900" cy="150" r="1.2" style="animation-delay:1.8s"/>
+              <circle class="star" cx="1020" cy="90" r="1.5" style="animation-delay:.9s"/>
+              <circle class="star" cx="640" cy="70"  r="1.1" style="animation-delay:2.2s"/>
+            </g>
+            <circle cx="960" cy="120" r="26" fill="#efe9f2" opacity=".9"/>
+            <!-- mountains -->
+            <path d="M0 300 L120 250 L210 285 L330 230 L450 290 L560 262 L640 280 L760 236 L880 286 L990 248 L1100 280 L1200 255 L1200 400 L0 400 Z" fill="#1a1730"/>
+            <!-- city lights on the horizon -->
+            <g fill="#f3e3c8" opacity=".75">
+              <circle cx="250" cy="296" r="1.4"/><circle cx="262" cy="298" r="1.2"/><circle cx="276" cy="295" r="1.4"/>
+              <circle cx="880" cy="297" r="1.3"/><circle cx="895" cy="295" r="1.5"/><circle cx="910" cy="298" r="1.2"/>
+            </g>
+            <!-- road -->
+            <path d="M585 290 L615 290 L1000 400 L200 400 Z" fill="#17161c"/>
+            <path d="M585 290 L200 400 M615 290 L1000 400" stroke="#5c5867" stroke-width="2"/>
+            <path class="road-dash" d="M600 292 L600 400" stroke="#e8e4da" stroke-width="5" stroke-dasharray="18 12"/>
+          </g>
+          <!-- windshield edge -->
+          <path d="M90 60 Q600 18 1110 60 L1160 400 L40 400 Z" fill="none" stroke="#000" stroke-width="10" stroke-linejoin="round"/>
+
+          <!-- dashboard -->
+          <path d="M0 400 Q600 335 1200 400 L1200 760 L0 760 Z" fill="url(#dash)"/>
+          <path d="M0 400 Q600 335 1200 400" fill="none" stroke="#33333c" stroke-width="2"/>
+
+          <!-- gauges -->
+          <g fill="#0b0b0e" stroke="#3a3a44" stroke-width="2">
+            <circle cx="225" cy="505" r="52"/><circle cx="375" cy="505" r="52"/>
+          </g>
+          <g stroke="#9aa3b5" stroke-width="2" stroke-linecap="round">
+            <path d="M225 505 L195 478"/><path d="M375 505 L398 474"/>
+          </g>
+
+          <!-- vents -->
+          <g fill="#0c0c10" stroke="#34343d" stroke-width="2">
+            <rect x="830" y="430" width="170" height="52" rx="8"/>
+          </g>
+          <path d="M840 446 H990 M840 458 H990 M840 470 H990" stroke="#26262e" stroke-width="3"/>
+
+          <!-- stereo -->
+          <rect x="480" y="420" width="300" height="148" rx="10" fill="#0c0c0f" stroke="#3a3a44" stroke-width="2"/>
+          <rect x="520" y="440" width="220" height="8" rx="4" fill="#000" stroke="#44444e"/>
+          <rect x="520" y="465" width="220" height="46" rx="4" fill="#0b1220" stroke="#22283a"/>
+          <g fill="#1a1a20" stroke="#3a3a44">
+            <rect x="540" y="522" width="20" height="22" rx="3"/><rect x="566" y="522" width="20" height="22" rx="3"/>
+            <rect x="592" y="522" width="20" height="22" rx="3"/><rect x="618" y="522" width="20" height="22" rx="3"/>
+            <rect x="644" y="522" width="20" height="22" rx="3"/><rect x="670" y="522" width="20" height="22" rx="3"/>
+          </g>
+          <g fill="#9aa3b5" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">
+            <text x="550" y="537">1</text><text x="576" y="537">2</text><text x="602" y="537">3</text>
+            <text x="628" y="537">4</text><text x="654" y="537">5</text><text x="680" y="537">6</text>
+          </g>
+          <g fill="#202027" stroke="#55555f" stroke-width="2">
+            <circle cx="503" cy="490" r="14"/><circle cx="757" cy="490" r="14"/>
+          </g>
+
+          <!-- steering wheel -->
+          <circle cx="300" cy="700" r="240" fill="none" stroke="#08080a" stroke-width="34"/>
+          <circle cx="300" cy="700" r="240" fill="none" stroke="#25252c" stroke-width="2"/>
+          <path d="M80 700 H230 M370 700 H520 M300 760 V770" stroke="#08080a" stroke-width="30"/>
+          <circle cx="300" cy="700" r="64" fill="#0b0b0e" stroke="#25252c" stroke-width="2"/>
+        </svg>
+
+        <div class="car-title">
+          <h1 class="page-title">Busca una mujer</h1>
+          <p class="page-sub">El CD de Luis Miguel · 1988</p>
         </div>
 
-        <!-- Texto (150 o 300 palabras, según tu división) -->
-        <div>
-          <h2>Título de tu texto</h2>
-          <p>Aquí va tu texto sobre el CD…</p>
-          <p>Segundo párrafo…</p>
-        </div>
+        <!-- Paste the official video's ID here: youtube.com/watch?v=ABC123 → data-youtube="ABC123" -->
+        <div class="car-video" id="carVideo" data-youtube="PEGA_AQUI_EL_ID" data-title="Luis Miguel — Busca una mujer"></div>
+
+        <div class="slot-glow" aria-hidden="true"></div>
+        <div class="lcd" id="lcd" aria-live="polite"><span>SIN DISCO</span></div>
+        <button class="eject" id="eject" aria-label="Sacar el CD">⏏</button>
+
+        <!-- front layer: rear-view mirror with a rosary -->
+        <svg class="front" viewBox="0 0 1200 760" aria-hidden="true">
+          <path d="M600 18 V52" stroke="#000" stroke-width="8"/>
+          <rect x="520" y="50" width="160" height="44" rx="12" fill="#141418" stroke="#2c2c34" stroke-width="2"/>
+          <rect x="530" y="58" width="140" height="28" rx="8" fill="#232136"/>
+          <g fill="#e6e0d6">
+            <circle cx="592" cy="104" r="3"/><circle cx="588" cy="116" r="3"/><circle cx="586" cy="128" r="3"/>
+            <circle cx="588" cy="140" r="3"/><circle cx="592" cy="152" r="3"/><circle cx="598" cy="162" r="3"/>
+            <circle cx="608" cy="104" r="3"/><circle cx="612" cy="116" r="3"/><circle cx="614" cy="128" r="3"/>
+            <circle cx="612" cy="140" r="3"/><circle cx="608" cy="152" r="3"/><circle cx="602" cy="162" r="3"/>
+            <circle cx="600" cy="174" r="3"/>
+          </g>
+          <path d="M600 180 V204 M592 188 H608" stroke="#e6e0d6" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <button class="disc" id="disc" aria-label="CD Busca una mujer: ponlo en el estéreo"></button>
       </div>
+
+      <a href="#texto" class="scroll-cue car-cue" aria-label="Ir al texto">↓</a>
     </section>
 
-    <!-- ===== Canción favorita ===== -->
-    <section class="block alt">
+    <!-- ===== Texto (150 o 300 palabras, según tu división) ===== -->
+    <section class="block" id="texto">
       <div class="narrow">
-        <h2>Mi canción favorita del disco</h2>
-        <div class="song-card">
-          <!-- Official video ID from YouTube: youtube.com/watch?v=ABC123 → data-youtube="ABC123" -->
-          <div class="video" data-youtube="PEGA_AQUI_EL_ID" data-title="Luis Miguel — título de la canción"></div>
-          <div class="song-meta">
-            <strong>Título de la canción</strong>
-            <span>Busca una mujer · 1988</span>
-          </div>
-        </div>
+        <h2>Título de tu texto</h2>
+        <p>Aquí va tu texto sobre el CD…</p>
+        <p>Segundo párrafo…</p>
       </div>
     </section>
 
     <!-- ===== Lista de canciones ===== -->
-    <section class="block">
+    <section class="block alt">
       <div class="narrow">
         <h2>Las canciones</h2>
         <!-- Copy the track list from the back of your CD. Add class="fav" to your favorite. -->
@@ -135,7 +331,7 @@
     </section>
 
     <!-- ===== Foto de tu CD ===== -->
-    <section class="block alt">
+    <section class="block">
       <div class="narrow">
         <figure class="photo-slot wide" data-placeholder="Foto de tu propio CD (images/cd.jpg)">
           <img src="images/cd.jpg" alt="El CD Busca una mujer de Luis Miguel en casa de mi familia">
@@ -147,14 +343,7 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
-  <script src="layout.js?v=1796073348"></script>
-  <script>
-    const cd = document.getElementById("cd");
-    cd.addEventListener("click", () => {
-      const on = cd.classList.toggle("playing");
-      cd.setAttribute("aria-pressed", String(on));
-      cd.setAttribute("aria-label", on ? "Detener el disco" : "Girar el disco");
-    });
-  </script>
+  <script src="layout.js?v=1796073786"></script>
+  <script src="car.js?v=1796073786"></script>
 </body>
 </html>
