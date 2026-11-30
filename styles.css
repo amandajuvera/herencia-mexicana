@@ -3,19 +3,22 @@
    ========================================================= */
 
 /* ============ Variables ============ */
+/* Palette taken from the cover photo: a colonial courtyard at dusk —
+   twilight blue, lantern gold, violet planter, stone gray. */
 :root {
-  --bg: #faf6f0;          /* crema */
-  --bg-alt: #f0e9df;      /* arena */
-  --ink: #1c1a18;
-  --muted: #6b645c;
-  --line: #e0d7cb;
-  --accent: #2f5d50;      /* verde de la torre de la iglesia */
-  --accent-soft: #dde7e1;
-  --rose: #b77f8b;        /* rosa viejo (piñata) */
+  --bg: #15172a;          /* cielo de noche */
+  --bg-alt: #1c1f36;      /* azul más claro */
+  --ink: #efe8dc;         /* luz de vela */
+  --muted: #a7a2b6;       /* piedra lila */
+  --line: #2d3150;
+  --accent: #e6c27a;      /* luz de farol */
+  --accent-soft: #2a2c48;
+  --violet: #5b4a99;      /* la jardinera morada */
+  --sky: #6f8ebc;         /* el cielo al atardecer */
 
-  --footer-bg: #1c1a18;
-  --footer-ink: #e9e3da;
-  --footer-accent: #cbbfae;   /* arena clara */
+  --footer-bg: #0f1120;
+  --footer-ink: #e4ddd1;
+  --footer-accent: #e6c27a;
 
   --font-script: "Ballet", cursive;
   --font-serif: "Bodoni Moda", "Didot", Georgia, serif;
@@ -25,17 +28,6 @@
   --max: 1100px;
 }
 
-/* Página de Luis Miguel: tema de noche */
-body.theme-noche {
-  --bg: #121212;
-  --bg-alt: #1b1b1d;
-  --ink: #f1ede6;
-  --muted: #a7a19a;
-  --line: #2c2b2d;
-  --accent: #c9ccd3;      /* plata */
-  --accent-soft: #232327;
-  --footer-bg: #0b0b0b;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -170,7 +162,7 @@ p { max-width: 65ch; }
   position: absolute;
   inset: 0;
   background: url("images/portada.jpg") center 45% / cover no-repeat;
-  opacity: 0.3;
+  opacity: 0.5;
 }
 .hero-title {
   position: relative;
@@ -182,9 +174,9 @@ p { max-width: 65ch; }
   color: var(--ink);
   -webkit-text-stroke: 1px var(--ink);
   text-shadow:
-    0 0 18px rgba(250, 246, 240, 0.95),
-    0 0 40px rgba(250, 246, 240, 0.85),
-    3px 4px 6px rgba(0, 0, 0, 0.25);
+    0 0 18px rgba(21, 23, 42, 0.9),
+    0 0 40px rgba(21, 23, 42, 0.8),
+    3px 4px 10px rgba(0, 0, 0, 0.5);
 }
 .hero-title span { display: block; word-spacing: 0.15em; }
 .hero-title span:first-child { font-size: clamp(4.2rem, 13vw, 9rem); }
@@ -420,6 +412,7 @@ figcaption {
 
 /* ============ Pie de página ============ */
 .site-footer {
+  border-top: 1px solid var(--line);
   background: var(--footer-bg);
   color: var(--footer-ink);
   padding: clamp(3rem, 7vw, 4.5rem) clamp(1.5rem, 5vw, 3rem) 1.5rem;
@@ -443,7 +436,7 @@ figcaption {
   margin: 0.25rem 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  color: #b3aca2;
+  color: var(--muted);
 }
 .site-footer h3 {
   margin: 0 0 0.9rem;
@@ -460,13 +453,13 @@ figcaption {
   max-width: var(--max);
   margin: 3rem auto 0;
   padding-top: 1.25rem;
-  border-top: 1px solid #3a3632;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 2rem;
   font-size: 0.8rem;
-  color: #8f877d;
+  color: var(--muted);
 }
 .footer-bottom p { margin: 0; }
 

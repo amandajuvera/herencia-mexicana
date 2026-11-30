@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796073786">
+  <link rel="stylesheet" href="styles.css?v=1796074202">
   <style>
     /* ================= The car (first screen) ================= */
     .car-wrap {
@@ -15,7 +15,7 @@
       min-height: max(520px, calc(100svh - var(--header-h)));
       display: grid;
       place-items: center;
-      background: #0e0e12;
+      background: #0f1120;
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
@@ -62,7 +62,7 @@
       transition: opacity 0.8s ease;
       border-radius: 6px;
       overflow: hidden;
-      box-shadow: 0 0 40px rgba(183, 127, 139, 0.35);
+      box-shadow: 0 0 40px rgba(230, 194, 122, 0.35);
     }
     .car.playing .car-video.has-video { opacity: 1; pointer-events: auto; }
     .car-video iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -165,19 +165,50 @@
     }
 
     /* ================= Below the car ================= */
-    .tracklist {
-      columns: 2;
-      column-gap: 2.5rem;
-      padding-left: 1.5rem;
-      margin: 1.5rem 0 0;
+    /* the back of the jewel case */
+    .back-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(160deg, #1f2340 0%, #15172a 60%);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
-    .tracklist li { padding: 0.35rem 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
-    .tracklist li.fav { color: var(--accent); }
-    .tracklist li.fav::after { content: " ★"; }
-    @media (max-width: 520px) { .tracklist { columns: 1; } }
+    .back-artist {
+      margin: 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .back-title { font-family: var(--font-script); font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0.6rem 0 1.5rem; padding-top: 0.3em; -webkit-text-stroke: .5px currentColor; }
+    .tracks { list-style: none; margin: 0; padding: 0; }
+    .track {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding: 0.55rem 0.5rem;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: none;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .track:hover { background: rgba(255, 255, 255, 0.03); }
+    .track .n { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; color: var(--muted); }
+    .track .t { font-family: var(--font-serif); font-size: 1.1rem; }
+    .track .dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-4px); }
+    .track .len { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; color: var(--muted); }
+    .single { color: var(--accent); font-size: 0.6rem; }
+    .track[aria-current="true"] { color: var(--accent); }
+    .track[aria-current="true"] .n::before { content: "▶ "; }
+    .back-fine { margin-top: 1.5rem; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; }
+    .back-fine p { margin: 0.2rem 0; }
   </style>
 </head>
-<body class="theme-noche">
+<body>
   <div data-include="header"></div>
 
   <main id="main">
@@ -189,10 +220,10 @@
         <svg viewBox="0 0 1200 760" aria-hidden="true">
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0d1226"/>
-              <stop offset="0.45" stop-color="#262248"/>
-              <stop offset="0.75" stop-color="#5a3f6e"/>
-              <stop offset="1" stop-color="#a7748a"/>
+              <stop offset="0" stop-color="#0f1328"/>
+              <stop offset="0.45" stop-color="#26315a"/>
+              <stop offset="0.75" stop-color="#46588a"/>
+              <stop offset="1" stop-color="#6f8ebc"/>
             </linearGradient>
             <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#202027"/>
@@ -204,7 +235,7 @@
           </defs>
 
           <!-- car body / roof -->
-          <rect width="1200" height="760" fill="#0e0e12"/>
+          <rect width="1200" height="760" fill="#0f1120"/>
 
           <!-- the view through the windshield -->
           <g clip-path="url(#windshield)">
@@ -220,7 +251,7 @@
             </g>
             <circle cx="960" cy="120" r="26" fill="#efe9f2" opacity=".9"/>
             <!-- mountains -->
-            <path d="M0 300 L120 250 L210 285 L330 230 L450 290 L560 262 L640 280 L760 236 L880 286 L990 248 L1100 280 L1200 255 L1200 400 L0 400 Z" fill="#1a1730"/>
+            <path d="M0 300 L120 250 L210 285 L330 230 L450 290 L560 262 L640 280 L760 236 L880 286 L990 248 L1100 280 L1200 255 L1200 400 L0 400 Z" fill="#1b1f3a"/>
             <!-- city lights on the horizon -->
             <g fill="#f3e3c8" opacity=".75">
               <circle cx="250" cy="296" r="1.4"/><circle cx="262" cy="298" r="1.2"/><circle cx="276" cy="295" r="1.4"/>
@@ -281,8 +312,8 @@
           <p class="page-sub">El CD de Luis Miguel · 1988</p>
         </div>
 
-        <!-- Paste the official video's ID here: youtube.com/watch?v=ABC123 → data-youtube="ABC123" -->
-        <div class="car-video" id="carVideo" data-youtube="PEGA_AQUI_EL_ID" data-title="Luis Miguel — Busca una mujer"></div>
+        <!-- Videos come from the track list below (data-youtube on each song) -->
+        <div class="car-video" id="carVideo"></div>
 
         <div class="slot-glow" aria-hidden="true"></div>
         <div class="lcd" id="lcd" aria-live="polite"><span>SIN DISCO</span></div>
@@ -318,15 +349,31 @@
       </div>
     </section>
 
-    <!-- ===== Lista de canciones ===== -->
+    <!-- ===== La parte de atrás del CD ===== -->
     <section class="block alt">
       <div class="narrow">
-        <h2>Las canciones</h2>
-        <!-- Copy the track list from the back of your CD. Add class="fav" to your favorite. -->
-        <ol class="tracklist">
-          <li>Canción</li><li>Canción</li><li>Canción</li><li class="fav">Canción</li><li>Canción</li>
-          <li>Canción</li><li>Canción</li><li>Canción</li><li>Canción</li><li>Canción</li>
-        </ol>
+        <div class="back-card">
+          <p class="back-artist">Luis Miguel</p>
+          <h2 class="back-title">Busca una mujer</h2>
+          <!-- To play a song in the car, paste its YouTube ID in data-youtube="" -->
+          <ol class="tracks">
+          <li><button class="track" data-youtube="" data-len="3:55"><span class="n">01</span><span class="t">Fría como el viento</span><span class="dots"></span><span class="len">3:55</span> <span class="single" title="Sencillo">●</span></button></li>
+          <li><button class="track" data-youtube="" data-len="4:05"><span class="n">02</span><span class="t">Esa niña</span><span class="dots"></span><span class="len">4:05</span></button></li>
+          <li><button class="track" data-youtube="" data-len="3:56"><span class="n">03</span><span class="t">Culpable o no (Miénteme como siempre)</span><span class="dots"></span><span class="len">3:56</span> <span class="single" title="Sencillo">●</span></button></li>
+          <li><button class="track" data-youtube="" data-len="3:34"><span class="n">04</span><span class="t">Un hombre busca una mujer</span><span class="dots"></span><span class="len">3:34</span> <span class="single" title="Sencillo">●</span></button></li>
+          <li><button class="track" data-youtube="" data-len="4:25"><span class="n">05</span><span class="t">La incondicional</span><span class="dots"></span><span class="len">4:25</span> <span class="single" title="Sencillo">●</span></button></li>
+          <li><button class="track" data-youtube="" data-len="3:35"><span class="n">06</span><span class="t">Separados</span><span class="dots"></span><span class="len">3:35</span> <span class="single" title="Sencillo">●</span></button></li>
+          <li><button class="track" data-youtube="" data-len="4:00"><span class="n">07</span><span class="t">Por favor, señora</span><span class="dots"></span><span class="len">4:00</span></button></li>
+          <li><button class="track" data-youtube="" data-len="3:57"><span class="n">08</span><span class="t">Pupilas de gato</span><span class="dots"></span><span class="len">3:57</span></button></li>
+          <li><button class="track" data-youtube="" data-len="3:14"><span class="n">09</span><span class="t">El primero</span><span class="dots"></span><span class="len">3:14</span></button></li>
+          <li><button class="track" data-youtube="" data-len="4:12"><span class="n">10</span><span class="t">Soy un perdedor</span><span class="dots"></span><span class="len">4:12</span></button></li>
+          </ol>
+          <div class="back-fine">
+            <p><span class="single">●</span> Sencillo</p>
+            <p>Producido por Juan Carlos Calderón · Voz grabada en Ibiza, España</p>
+            <p>WEA · Warner Music · 25 de noviembre de 1988 · 38:53</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -343,7 +390,7 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
-  <script src="layout.js?v=1796073786"></script>
-  <script src="car.js?v=1796073786"></script>
+  <script src="layout.js?v=1796074202"></script>
+  <script src="car.js?v=1796074202"></script>
 </body>
 </html>

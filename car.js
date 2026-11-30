@@ -12,11 +12,11 @@
   const REST = { x: 1000, y: 610 };     // where the CD sits on the dash (scene units)
   const SLOT = { x: 630, y: 444 };      // the CD slot
   const SLOT_ZONE = { l: 470, r: 790, t: 395, b: 530 };
-  const VIDEO_ID = (video.dataset.youtube || "").trim();
-  const HAS_VIDEO = VIDEO_ID && !VIDEO_ID.startsWith("PEGA");
+  const tracks = [...document.querySelectorAll(".track")];
+  let current = 0;
+  let advance = null;
 
   let inside = false;
-  let timer = null;
 
   /* ---------- helpers: scene units ↔ screen ---------- */
   function toScene(clientX, clientY) {
@@ -36,19 +36,38 @@
     lcd.classList.toggle("scroll", scroll);
     lcd.innerHTML = `<span>${text}</span>`;
   }
-  function startClock() {
-    let s = 0;
-    clearInterval(timer);
-    timer = setInterval(() => {
-      s++;
-      const t = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-      lcd.dataset.time = t;
-    }, 1000);
+  const upper = (t) => t.toLocaleUpperCase("es");
+
+  /* ---------- play a song from the album ---------- */
+  function playTrack(i) {
+    current = (i + tracks.length) % tracks.length;
+    tracks.forEach((t, j) => t.setAttribute("aria-current", String(j === current)));
+    const t = tracks[current];
+    const num = String(current + 1).padStart(2, "0");
+    const title = t.querySelector(".t").textContent;
+    show(`${num} · ${upper(title)} · ${t.dataset.len}`, true);
+    car.classList.add("playing");
+
+    clearTimeout(advance);
+    const id = (t.dataset.youtube || "").trim();
+    if (id) {
+      video.classList.add("has-video");
+      video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
+        title="Luis Miguel — ${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    } else {
+      // no video yet: the display still runs through the album, song by song
+      video.classList.remove("has-video");
+      video.innerHTML = "";
+      const [m, sec] = t.dataset.len.split(":").map(Number);
+      advance = setTimeout(() => inside && playTrack(current + 1), (m * 60 + sec) * 1000);
+    }
   }
 
   /* ---------- insert / eject ---------- */
-  function insert() {
+  let startAt = 0;
+  function insert(at = 0) {
     if (inside) return;
+    startAt = at;
     inside = true;
     car.classList.remove("near-slot");
     place(SLOT);
@@ -62,23 +81,14 @@
     ).finished.then(() => disc.classList.add("inside"));
 
     show("CARGANDO…");
-    setTimeout(() => {
-      if (!inside) return;
-      show("♪ LUIS MIGUEL · BUSCA UNA MUJER · 1988 ♪", true);
-      startClock();
-      car.classList.add("playing");
-      if (HAS_VIDEO) {
-        video.classList.add("has-video");
-        video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1"
-          title="${video.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      }
-    }, 900);
+    setTimeout(() => { if (inside) playTrack(startAt); }, 900);
   }
 
   function ejectDisc() {
     if (!inside) return;
     inside = false;
-    clearInterval(timer);
+    clearTimeout(advance);
+    tracks.forEach((t) => t.setAttribute("aria-current", "false"));
     car.classList.remove("playing");
     video.innerHTML = "";
     show("SIN DISCO");
@@ -146,13 +156,25 @@
   disc.addEventListener("pointercancel", endDrag);
 
   // tap / Enter on the CD also puts it in
-  disc.addEventListener("click", () => {
-    if (justDragged || inside) return;
+  function slideIn(at = 0) {
     const from = { left: disc.style.left || "83.33%", top: disc.style.top || "80.26%" };
     place(SLOT);
     disc.animate([from, { left: disc.style.left, top: disc.style.top }], { duration: 400, easing: "ease-in-out" })
-      .finished.then(insert);
+      .finished.then(() => insert(at));
+  }
+  disc.addEventListener("click", () => {
+    if (justDragged || inside) return;
+    slideIn(0);
   });
+
+  // clicking a song on the back of the CD plays it in the car
+  tracks.forEach((t, i) =>
+    t.addEventListener("click", () => {
+      car.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (inside) playTrack(i);
+      else slideIn(i);
+    })
+  );
 
   place(REST);
 })();

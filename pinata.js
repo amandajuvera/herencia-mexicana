@@ -102,12 +102,15 @@
     nextPick = performance.now() + 1600;
   }
 
-  function draw() {
-    // the hand pulling the rope leads the piñata a little
+  // smoothed rope lead + tilt so it swings instead of shaking
+  let leadS = 0, thetaS = 0;
+  function draw(f = 1) {
     const lead = Math.max(-160, Math.min(160, vx * 7));
-    const ancX = ax + lead;
+    leadS += (lead - leadS) * Math.min(1, 0.12 * f);
+    const ancX = ax + leadS;
     const theta = Math.atan2(ancX - ax, Math.max(ay, 1));
-    box.style.transform = `translate(${ax - offX}px, ${ay - offY}px) rotate(${theta}rad)`;
+    thetaS += (theta - thetaS) * Math.min(1, 0.15 * f);
+    box.style.transform = `translate3d(${(ax - offX).toFixed(1)}px, ${(ay - offY).toFixed(1)}px, 0) rotate(${thetaS.toFixed(4)}rad)`;
     rope.setAttribute("x1", ancX);
     rope.setAttribute("y1", -5);
     rope.setAttribute("x2", ax);
@@ -127,6 +130,9 @@
       vy += (ty - ay) * PULL * SPEED * f;
       vx *= Math.pow(DAMP, f);
       vy *= Math.pow(DAMP, f);
+      // speed limit keeps it fast but smooth (no teleporting)
+      const sp = Math.hypot(vx, vy), MAX = 26;
+      if (sp > MAX) { vx *= MAX / sp; vy *= MAX / sp; }
       ax += vx * f;
       ay += vy * f;
       // keep it on screen (bounce softly off the sides)
@@ -134,7 +140,7 @@
       if (ax < edge) { ax = edge; vx = Math.abs(vx) * 0.5; }
       if (ax > W - edge) { ax = W - edge; vx = -Math.abs(vx) * 0.5; }
     }
-    draw();
+    draw(f);
     requestAnimationFrame(tick);
   }
 
@@ -277,7 +283,7 @@
   }
 
   /* ---------- Candy ---------- */
-  const COLORS = ["#2f5d50", "#b77f8b", "#f6efe4", "#c9ccd3", "#7fa596"];
+  const COLORS = ["#5b4a99", "#e6c27a", "#f6efe4", "#6f8ebc", "#c9ccd3"];
   function candySVG(color, round) {
     if (round) {
       return `<svg viewBox="0 0 34 20"><circle cx="17" cy="10" r="8" fill="${color}" stroke="#1c1a18" stroke-width="1"/>
