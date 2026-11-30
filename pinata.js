@@ -5,7 +5,9 @@
 (() => {
   const HITS_TO_BREAK = 7;
   const NS = "http://www.w3.org/2000/svg";
+  // With "reduce motion" turned on, it still moves (that's the game), just slower and gentler.
   const reduced = window.REDUCED_MOTION;
+  const SPEED = reduced ? 0.45 : 1;
 
   const stage = document.getElementById("stage");
   const box = document.getElementById("pinataBox");
@@ -16,9 +18,6 @@
   const cracksG = document.getElementById("cracks");
   const stick = document.getElementById("stick");
   const status = document.getElementById("status");
-  const hitBtn = document.getElementById("hitBtn");
-  const musicBtn = document.getElementById("musicBtn");
-  const resetBtn = document.getElementById("resetBtn");
   const song = document.getElementById("song");
   const bodyL = document.getElementById("bodyL");
   const bodyR = document.getElementById("bodyR");
@@ -113,10 +112,10 @@
     if (!broken) {
       if (now > nextPick) {
         pickTarget();
-        nextPick = now + 1100 + Math.random() * 1700;
+        nextPick = now + (1100 + Math.random() * 1700) / SPEED;
       }
-      vx += (tx - ax) * 0.0022 * f;
-      vy += (ty - ay) * 0.0022 * f;
+      vx += (tx - ax) * 0.0022 * SPEED * f;
+      vy += (ty - ay) * 0.0022 * SPEED * f;
       vx *= Math.pow(0.955, f);
       vy *= Math.pow(0.955, f);
       ax += vx * f;
@@ -130,33 +129,12 @@
     requestAnimationFrame(tick);
   }
 
-  if (reduced) {
-    // no wandering: just hang in the middle
-    ax = W / 2;
-    ay = (bounds().minY + bounds().maxY) / 2;
-    draw();
-  } else {
-    enter();
-    requestAnimationFrame(tick);
-  }
+  enter();
+  requestAnimationFrame(tick);
 
-  /* ---------- Music ---------- */
-  let musicOn = true;
-  let audioOk = true;
-  song.addEventListener("error", () => {
-    audioOk = false;
-    musicBtn.disabled = true;
-    musicBtn.textContent = "♪ (sin audio)";
-  });
-  musicBtn.addEventListener("click", () => {
-    musicOn = !musicOn;
-    musicBtn.setAttribute("aria-pressed", String(musicOn));
-    musicBtn.textContent = musicOn ? "♪ Música" : "♪ Sin música";
-    if (!musicOn) song.pause();
-    else if (hits > 0 && !broken) playSong();
-  });
+  /* ---------- Music: starts on the first hit ---------- */
   function playSong() {
-    if (musicOn && audioOk) song.play().catch(() => {});
+    song.play().catch(() => {});
   }
   function fadeOutSong() {
     if (song.paused) return;
@@ -172,8 +150,7 @@
   /* ---------- Stick follows the mouse ---------- */
   stage.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
-    const overBar = e.target.closest(".party-bar");
-    stick.classList.toggle("show", !overBar);
+    stick.classList.toggle("show", !e.target.closest(".party-cue"));
     const r = stage.getBoundingClientRect();
     stick.style.transform = `translate(${e.clientX - r.left - 13}px, ${e.clientY - r.top - 4}px) rotate(-38deg)`;
     stick.style.transformOrigin = "13px 4px";
@@ -190,13 +167,14 @@
 
   /* ---------- Hitting ---------- */
   stage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".party-bar")) return;
+    if (e.target.closest(".party-cue")) return;
     swingStick();
-    if (broken) return;
-    if (e.target.closest("#pinataHit")) hit(e);
-    else if (hits > 0) status.textContent = "¡Casi! ¡Se movió!";
+    if (!broken && e.target.closest("#pinataHit")) hit(e);
   });
-  hitBtn.addEventListener("click", () => { if (!broken) hit(); });
+  // keyboard: Tab to the piñata, then Enter or Space
+  box.addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && !broken) { e.preventDefault(); hit(); }
+  });
 
   function hit(e) {
     hits++;
@@ -204,8 +182,6 @@
     if (hits >= HITS_TO_BREAK) return breakPinata();
 
     addCrack();
-    const left = HITS_TO_BREAK - hits;
-    status.textContent = left === 1 ? "¡Uno más!" : `¡Dale! Faltan ${left} golpes.`;
 
     // knock it away from where it was hit
     const dir = e ? Math.sign(ax - (e.clientX - stage.getBoundingClientRect().left)) || 1 : (Math.random() < 0.5 ? -1 : 1);
@@ -235,13 +211,12 @@
   function breakPinata() {
     broken = true;
     cracksG.innerHTML = "";
-    status.textContent = "¡Se rompió! Ya llovieron los dulces.";
-    hitBtn.hidden = true;
-    resetBtn.hidden = false;
+    status.textContent = "¡Se rompió!";
     setTimeout(fadeOutSong, 2500);
+    setTimeout(hangNew, 6000);   // a new piñata drops in by itself
     ropeLayer.style.opacity = "0";
 
-    const dur = reduced ? 1 : 1400;
+    const dur = 1400;
     cones.forEach(({ el, angle }) => {
       const rad = ((angle - 90) * Math.PI) / 180;
       const dist = 120 + Math.random() * 90;
@@ -302,7 +277,7 @@
       const peakY = cy - 40 - Math.random() * 80;
 
       c.style.transform = `translate(${endX}px, ${endY}px) rotate(${rot}deg)`;
-      if (!reduced) {
+      {
         running.push(c.animate(
           [
             { transform: `translate(${cx - 17}px, ${cy - 10}px) rotate(0deg)` },
@@ -316,18 +291,19 @@
   }
 
   /* ---------- Hang a new one ---------- */
-  resetBtn.addEventListener("click", () => {
-    running.forEach((a) => a.cancel());
-    running = [];
-    stage.querySelectorAll(".candy").forEach((c) => c.remove());
-    cracksG.innerHTML = "";
-    hits = 0;
-    broken = false;
-    ropeLayer.style.opacity = "1";
-    hitBtn.hidden = false;
-    resetBtn.hidden = true;
-    status.textContent = "¡Pégale a la piñata!";
-    if (!reduced) enter();
-    hitBtn.focus();
-  });
+  function hangNew() {
+    const candy = [...stage.querySelectorAll(".candy")];
+    candy.forEach((c) => c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: "forwards" }));
+    setTimeout(() => {
+      running.forEach((a) => a.cancel());
+      running = [];
+      candy.forEach((c) => c.remove());
+      cracksG.innerHTML = "";
+      hits = 0;
+      broken = false;
+      status.textContent = "";
+      ropeLayer.style.opacity = "1";
+      enter();
+    }, 600);
+  }
 })();

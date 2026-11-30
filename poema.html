@@ -11,7 +11,7 @@
   <style>
     .poem {
       font-family: var(--font-serif);
-      font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
       line-height: 1.9;
     }
     .pair {
@@ -22,7 +22,8 @@
       padding: 1.5rem 0;
     }
     .pair + .pair { border-top: 1px solid var(--line); }
-    .stanza { margin: 0 0 1.75rem; max-width: 50ch; }
+    .stanza { margin: 0 0 1.75rem; max-width: none; }
+    @media (min-width: 1000px) { .stanza { white-space: nowrap; } }   /* every verse on one line */
     .stanza:last-child { margin-bottom: 0; }
 
     /* childhood photos as little polaroids */

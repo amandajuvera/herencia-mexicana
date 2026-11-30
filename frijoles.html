@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     .bean-stage {
-      height: clamp(480px, 72vh, 600px);
+      height: max(560px, calc(100svh - var(--header-h)));
+      border: 0;
       /* tablecloth */
       background:
         repeating-linear-gradient(0deg, rgba(47,93,80,.05) 0 22px, transparent 22px 44px),
@@ -33,15 +34,16 @@
     #jar svg { width: 100%; display: block; overflow: visible; }
     #jar:disabled { cursor: default; }
 
-    .spill-prompt {
+    .bean-title {
       position: absolute;
-      left: 50%;
-      top: 34%;
-      transform: translate(-50%, -50%);
-      z-index: 4;
-      margin: 0;
-      white-space: nowrap;
+      inset: 0 0 auto;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 0;
     }
+    .bean-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 4; color: var(--muted); }
 
     .target {
       position: absolute;
@@ -59,13 +61,6 @@
       z-index: 1;
     }
     .target svg { display: block; overflow: visible; }
-    .target .label {
-      white-space: nowrap;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .target .label b { font-weight: 500; color: var(--accent); }
     .target.over,
     .target:focus-visible { transform: scale(1.06); border-color: var(--accent); }
     #pot   { left: 3%; }
@@ -101,7 +96,6 @@
 
     @media (max-width: 600px) {
       .bean { --w: 38px; --h: 26px; }
-      .target .label { font-size: 0.68rem; letter-spacing: 0.06em; }
     }
   </style>
 </head>
@@ -109,16 +103,14 @@
   <div data-include="header"></div>
 
   <main id="main">
-    <header class="page-hero">
-      <h1 class="page-title">Los frijoles</h1>
-      <p class="page-sub">Limpiar los frijoles antes de cocinarlos</p>
-    </header>
+    <!-- ===== Los frijoles (first screen) ===== -->
+    <section>
+      <div class="stage bean-stage" id="stage" aria-label="Limpia los frijoles">
+        <div class="bean-title">
+          <h1 class="page-title">Los frijoles</h1>
+          <p class="page-sub">Limpiar los frijoles antes de cocinarlos</p>
+        </div>
 
-    <!-- ===== Juego ===== -->
-    <section class="container" aria-labelledby="juego-titulo">
-      <h2 id="juego-titulo" class="visually-hidden">Limpia los frijoles</h2>
-
-      <div class="stage bean-stage" id="stage">
         <!-- Talavera jar -->
         <button id="jar" aria-label="Vaciar el frasco de frijoles">
           <svg viewBox="0 0 120 150" aria-hidden="true">
@@ -150,7 +142,6 @@
           </svg>
         </button>
 
-        <button class="btn small solid spill-prompt" id="spillBtn">Vaciar los frijoles</button>
 
         <!-- Good → pot (Mexican enamel "peltre" pot) -->
         <button class="target" id="pot" data-kind="good" aria-label="Olla: aquí van los frijoles buenos">
@@ -167,7 +158,6 @@
             <!-- beans that appear as you fill the pot -->
             <g id="potFill" fill="#e3cfae" stroke="#1c1a18" stroke-width=".8"></g>
           </svg>
-          <span class="label"><b>Buenos</b> → a la olla</span>
         </button>
 
         <!-- Bad → trash -->
@@ -180,18 +170,10 @@
             <path d="M14 28 H86 L80 114 H20 Z" fill="#c9ccd3" stroke="#1c1a18" stroke-width="1.4"/>
             <path d="M34 40 L36 104 M50 40 V104 M66 40 L64 104" stroke="#1c1a18" stroke-opacity=".35" stroke-width="1.4"/>
           </svg>
-          <span class="label"><b>Malos</b> → a la basura</span>
         </button>
+        <a href="#texto" class="scroll-cue bean-cue" aria-label="Ir al texto">↓</a>
+        <p class="visually-hidden" id="status" aria-live="polite"></p>
       </div>
-
-      <div class="game-bar">
-        <p class="game-status" id="status" aria-live="polite">Vacía el frasco para empezar.</p>
-        <div class="game-actions">
-          <span class="game-status" id="count" aria-hidden="true"></span>
-          <button class="btn small" id="resetBtn" hidden>Otra vez</button>
-        </div>
-      </div>
-      <a href="#texto" class="skip-game">Saltar al texto ↓</a>
     </section>
 
     <!-- ===== Texto (150 palabras) ===== -->

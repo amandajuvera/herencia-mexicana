@@ -8,14 +8,11 @@
   const stage = document.getElementById("stage");
   const jar = document.getElementById("jar");
   const jarBeans = document.getElementById("jarBeans");
-  const spillBtn = document.getElementById("spillBtn");
   const pot = document.getElementById("pot");
   const trash = document.getElementById("trash");
   const potFill = document.getElementById("potFill");
   const lid = document.getElementById("lid");
   const status = document.getElementById("status");
-  const countEl = document.getElementById("count");
-  const resetBtn = document.getElementById("resetBtn");
   const targets = [pot, trash];
 
   let beans = [];
@@ -73,19 +70,15 @@
 
     jar.disabled = false;
     jarBeans.style.display = "";
-    spillBtn.hidden = false;
-    resetBtn.hidden = true;
     if (jarAnim) jarAnim.cancel();
     jar.style.transform = "";
-    status.textContent = "Vacía el frasco para empezar.";
-    updateCount();
+    status.textContent = "";
   }
 
   /* ---------- Spill ---------- */
   function spill() {
     if (jar.disabled) return;
     jar.disabled = true;
-    spillBtn.hidden = true;
     jarBeans.style.display = "none";
 
     jarAnim = jar.animate(
@@ -126,12 +119,14 @@
           );
         }
       });
-      status.textContent = "Arrastra los buenos a la olla y los malos a la basura.";
-      updateCount();
     });
   }
   jar.addEventListener("click", spill);
-  spillBtn.addEventListener("click", spill);
+
+  // spill by itself the first time the table is on screen
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { setTimeout(spill, 700); obs.disconnect(); }
+  }, { threshold: 0.4 }).observe(stage);
 
   /* ---------- Position helpers (stored as % so it survives resizing) ---------- */
   function setPos(b, x, y) {
@@ -205,15 +200,12 @@
     selected = b;
     if (b) {
       b.setAttribute("aria-pressed", "true");
-      status.textContent = `${LABELS[b.dataset.kind]} seleccionado. ¿A la olla o a la basura?`;
+      status.textContent = `${LABELS[b.dataset.kind]} seleccionado.`;
     }
   }
   targets.forEach((t) =>
     t.addEventListener("click", () => {
-      if (!selected) {
-        status.textContent = "Primero elige un frijol.";
-        return;
-      }
+      if (!selected) return;
       const b = selected;
       select(null);
       const [x, y] = getPos(b);
@@ -227,7 +219,6 @@
     const correct = (good && target === pot) || (!good && target === trash);
 
     if (!correct) {
-      status.textContent = good ? "¡Ese estaba bueno! No lo tires." : "¡Uy! Ese no va en la olla.";
       setPos(b, backX, backY);
       if (!reduced) {
         b.animate(
@@ -255,19 +246,16 @@
     if (good) {
       goodDone++;
       addToPot();
-      status.textContent = "¡Bien! A la olla.";
     } else {
       badDone++;
       if (!reduced) {
         lid.animate([{ transform: "translateY(0)" }, { transform: "translateY(-8px) rotate(-6deg)" }, { transform: "translateY(0)" }], { duration: 350 });
       }
-      status.textContent = b.dataset.kind === "pebble" ? "¡Una piedrita menos!" : "¡Bien! A la basura.";
     }
-    updateCount();
-
     if (goodDone === goodTotal && badDone === badTotal) {
-      status.textContent = "¡Listo! Los frijoles están limpios. Ahora sí, a cocinarlos.";
-      resetBtn.hidden = false;
+      status.textContent = "¡Listo!";
+      // start over by itself: jar stands back up and spills again
+      setTimeout(() => { setup(); setTimeout(spill, 900); }, 3500);
     }
   }
 
@@ -287,11 +275,7 @@
     potFill.appendChild(e);
   }
 
-  function updateCount() {
-    countEl.textContent = `Olla ${goodDone}/${goodTotal} · Basura ${badDone}/${badTotal}`;
-  }
 
-  resetBtn.addEventListener("click", () => { setup(); jar.focus(); });
 
   setup();
 })();

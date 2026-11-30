@@ -20,7 +20,7 @@
     }
     @media (hover: hover) and (pointer: fine) {
       .party { cursor: none; }
-      .party .party-bar, .party .party-bar * { cursor: auto; }
+      .party .party-cue { cursor: pointer; }
     }
     .party-title {
       position: absolute;
@@ -53,29 +53,16 @@
     .pinata-box .piece { transform-box: fill-box; transform-origin: center; }
 
     /* floor + controls */
+    /* invisible floor where the candy lands */
     .party-floor {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      height: 96px;
-      border-top: 1px solid var(--line);
-      background: linear-gradient(to bottom, rgba(0,0,0,0.03), transparent);
-      z-index: 0;
+      height: 70px;
+      pointer-events: none;
     }
-    .party-bar {
-      position: absolute;
-      left: 50%;
-      bottom: 1.1rem;
-      transform: translateX(-50%);
-      width: min(var(--max), 100% - 3rem);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1.5rem;
-      z-index: 4;
-    }
-    .party-bar .game-status { font-size: 1.05rem; }
-    .party-bar .skip-game { margin: 0; }
+    .party-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 4; color: var(--muted); }
+    .pinata-box:focus-visible { outline: none; }
+    .pinata-box:focus-visible svg { filter: drop-shadow(0 0 6px var(--accent)); }
 
     .stick {
       position: absolute;
@@ -99,14 +86,7 @@
       z-index: 3;
     }
     .candy svg { width: 100%; height: 100%; display: block; overflow: visible; }
-    .music-btn[aria-pressed="false"] { opacity: 0.6; }
 
-    @media (max-width: 600px) {
-      .party-floor { height: 130px; }
-      .party-bar { justify-content: center; text-align: center; bottom: 0.9rem; }
-      .party-bar .game-actions { justify-content: center; }
-      .party-bar .long { display: none; }
-    }
   </style>
 </head>
 <body>
@@ -126,8 +106,8 @@
         <line id="rope" stroke="#1c1a18" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
 
-      <div class="pinata-box" id="pinataBox" aria-hidden="true">
-        <svg id="pinata" viewBox="30 40 340 350">
+      <div class="pinata-box" id="pinataBox" role="button" tabindex="0" aria-label="Pegarle a la piñata">
+        <svg id="pinata" viewBox="30 40 340 350" aria-hidden="true">
           <defs>
             <linearGradient id="coneStripes" x1="0" y1="1" x2="0" y2="0">
               <stop offset="0"    stop-color="#b77f8b"/>
@@ -186,16 +166,9 @@
         </svg>
       </div>
 
-      <div class="party-bar">
-        <p class="game-status" id="status" aria-live="polite">¡Pégale a la piñata!</p>
-        <div class="game-actions">
-          <button class="btn small solid" id="hitBtn">Pegarle</button>
-          <button class="btn small music-btn" id="musicBtn" aria-pressed="true">♪ Música</button>
-          <button class="btn small" id="resetBtn" hidden>Colgar otra</button>
-          <a href="#texto" class="btn small"><span class="long">Saltar al texto&nbsp;</span>↓</a>
-        </div>
-      </div>
+      <a href="#texto" class="scroll-cue party-cue" aria-label="Ir al texto">↓</a>
 
+      <p class="visually-hidden" id="status" aria-live="polite"></p>
       <!-- Record yourself or your family singing "Dale, dale, dale" and save it here -->
       <audio id="song" src="audio/dale-dale-dale.mp3" preload="none" loop></audio>
     </section>
