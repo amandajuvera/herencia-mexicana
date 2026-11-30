@@ -13,16 +13,38 @@
       font-family: var(--font-serif);
       font-size: clamp(1.15rem, 2.2vw, 1.35rem);
       line-height: 1.9;
-      text-align: center;
     }
-    .stanza { margin: 0 auto 2.25rem; max-width: none; }
-    .ornament {
-      display: block;
-      margin: 2.5rem auto;
-      width: 120px;
-      color: var(--accent);
+    .pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+      gap: 2rem clamp(2rem, 6vw, 5rem);
+      align-items: center;
+      padding: 1.5rem 0;
     }
-    .poem-note { font-size: 0.95rem; color: var(--muted); }
+    .pair + .pair { border-top: 1px solid var(--line); }
+    .stanza { margin: 0 0 1.75rem; max-width: 50ch; }
+    .stanza:last-child { margin-bottom: 0; }
+
+    /* childhood photos as little polaroids */
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      transform: rotate(2deg);
+    }
+    .pair:nth-child(even) .polaroid { transform: rotate(-2deg); }
+    .polaroid img { aspect-ratio: 1; }
+    .polaroid.empty::before { aspect-ratio: 1; }
+    .polaroid figcaption { font-family: var(--font-sans); margin-top: 0.6rem; }
+
+    .poem-audio { margin-top: 3rem; font-family: var(--font-sans); }
+    .poem-audio audio { width: 100%; max-width: 420px; }
+    .poem-note { font-size: 0.95rem; color: var(--muted); margin: 0 0 0.5rem; }
+
+    @media (max-width: 760px) {
+      .pair { grid-template-columns: 1fr; }
+      .polaroid { max-width: 260px; }
+    }
   </style>
 </head>
 <body>
@@ -36,69 +58,91 @@
     </header>
 
     <section class="block alt">
-      <div class="narrow">
-        <!-- Poema: 40–500 palabras. Una <p class="stanza"> por estrofa, <br> entre versos. -->
-        <div class="poem">
-          <p class="stanza">
-            Mi español es hielo cerrado en el tiempo<br>
-            Cuando tenía seis años y empecé la escuela,<br>
-            Aprendí que los niños no hablaban como mi papá, mi mamá o mis abuelos.<br>
-            Pero, como la lista de ingredientes de mi cereal.
-          </p>
+      <div class="container poem">
+<!-- Poema: una <p class="stanza"> por estrofa, <br> entre versos.
+     Cada .pair = 2 estrofas + 1 foto de tu infancia. -->
+        <div class="pair">
+          <div class="stanzas">
+            <p class="stanza">
+              Mi español es hielo cerrado en el tiempo<br>
+              Cuando tenía seis años y empecé la escuela,<br>
+              Aprendí que los niños no hablaban como mi papá, mi mamá o mis abuelos.<br>
+              Pero, como la lista de ingredientes de mi cereal.
+            </p>
+            <p class="stanza">
+              Mi español se habla en un tono más alto,<br>
+              como un cubierto raspando un plato<br>
+              o un niño llorando.
+            </p>
+          </div>
+          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 1 (images/nina-1.jpg)">
+            <img src="images/nina-1.jpg" alt="Describe la foto">
+            <figcaption>Pie de foto · Foto: ___</figcaption>
+          </figure>
+        </div>
 
-          <p class="stanza">
-            Mi español se habla en un tono más alto,<br>
-            como un cubierto raspando un plato<br>
-            o un niño llorando.
-          </p>
+        <div class="pair">
+          <div class="stanzas">
+            <p class="stanza">
+              Mi español depende de mis papás para todo.<br>
+              Quiere que mi papá regrese a casa.<br>
+              Quiere que mi mamá peine mi cabello en trenzas.
+            </p>
+            <p class="stanza">
+              Mi español no entiende por qué me siento deprimida.<br>
+              No habla de las cosas que me duelen.<br>
+              Tira lápices y libros en el cuarto.
+            </p>
+          </div>
+          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 2 (images/nina-2.jpg)">
+            <img src="images/nina-2.jpg" alt="Describe la foto">
+            <figcaption>Pie de foto · Foto: ___</figcaption>
+          </figure>
+        </div>
 
-          <p class="stanza">
-            Mi español depende de mis papás para todo.<br>
-            Quiere que mi papá regrese a casa.<br>
-            Quiere que mi mamá peine mi cabello en trenzas.
-          </p>
+        <div class="pair">
+          <div class="stanzas">
+            <p class="stanza">
+              Mi español te dice que te calles.<br>
+              Le parece que tu corte de pelo es feo.<br>
+              Te cuenta secretos de otras personas.
+            </p>
+            <p class="stanza">
+              Mi español forma figuras en las nubes,<br>
+              piensa que las gotas de lluvia compiten,<br>
+              recoge malas hierbas pensando que son flores.
+            </p>
+          </div>
+          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 3 (images/nina-3.jpg)">
+            <img src="images/nina-3.jpg" alt="Describe la foto">
+            <figcaption>Pie de foto · Foto: ___</figcaption>
+          </figure>
+        </div>
 
-          <p class="stanza">
-            Mi español no entiende por qué me siento deprimida.<br>
-            No habla de las cosas que me duelen.<br>
-            Tira lápices y libros en el cuarto.
-          </p>
-
-          <svg class="ornament" viewBox="0 0 120 12" aria-hidden="true">
-            <path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width="1"/>
-            <path d="M60 1l5 5-5 5-5-5z" fill="none" stroke="currentColor"/>
-          </svg>
-
-          <p class="stanza">
-            Mi español te dice que te calles.<br>
-            Le parece que tu corte de pelo es feo.<br>
-            Te cuenta secretos de otras personas.
-          </p>
-
-          <p class="stanza">
-            Mi español forma figuras en las nubes,<br>
-            piensa que las gotas de lluvia compiten,<br>
-            recoge malas hierbas pensando que son flores.
-          </p>
-
-          <p class="stanza">
-            Mi español no piensa en ti.<br>
-            No sé cómo ves el mundo o este poema.<br>
-            No quiere darte algo mío.
-          </p>
-
-          <p class="stanza">
-            Mi español se está derritiendo.<br>
-            Ya no habla como hablaba antes de empezar la escuela.<br>
-            No puedo hablar de todo con mi papá, mi mamá o mis abuelos.<br>
-            Es tan simple como la lista de ingredientes de un cereal.
-          </p>
+        <div class="pair">
+          <div class="stanzas">
+            <p class="stanza">
+              Mi español no piensa en ti.<br>
+              No sé cómo ves el mundo o este poema.<br>
+              No quiere darte algo mío.
+            </p>
+            <p class="stanza">
+              Mi español se está derritiendo.<br>
+              Ya no habla como hablaba antes de empezar la escuela.<br>
+              No puedo hablar de todo con mi papá, mi mamá o mis abuelos.<br>
+              Es tan simple como la lista de ingredientes de un cereal.
+            </p>
+          </div>
+          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 4 (images/nina-4.jpg)">
+            <img src="images/nina-4.jpg" alt="Describe la foto">
+            <figcaption>Pie de foto · Foto: ___</figcaption>
+          </figure>
         </div>
 
         <!-- Opcional: tu voz leyendo el poema. Borra este bloque si no lo usas. -->
-        <div class="center">
-          <p class="poema-note poem-note">Escúchalo en mi voz:</p>
-          <audio controls preload="none" src="audio/poema.mp3" style="width:100%;max-width:420px;margin:0 auto;display:block"></audio>
+        <div class="poem-audio">
+          <p class="poem-note">Escúchalo en mi voz:</p>
+          <audio controls preload="none" src="audio/poema.mp3"></audio>
         </div>
       </div>
     </section>
