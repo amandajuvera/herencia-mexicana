@@ -37,9 +37,6 @@
     .polaroid.empty::before { aspect-ratio: 1; }
     .polaroid figcaption { font-family: var(--font-sans); margin-top: 0.6rem; }
 
-    .poem-audio { margin-top: 3rem; font-family: var(--font-sans); }
-    .poem-audio audio { width: 100%; max-width: 420px; }
-    .poem-note { font-size: 0.95rem; color: var(--muted); margin: 0 0 0.5rem; }
 
     @media (max-width: 760px) {
       .pair { grid-template-columns: 1fr; }
@@ -139,21 +136,9 @@
           </figure>
         </div>
 
-        <!-- Opcional: tu voz leyendo el poema. Borra este bloque si no lo usas. -->
-        <div class="poem-audio">
-          <p class="poem-note">Escúchalo en mi voz:</p>
-          <audio controls preload="none" src="audio/poema.mp3"></audio>
-        </div>
       </div>
     </section>
 
-    <!-- Reflexión corta sobre el poema (opcional) -->
-    <section class="block">
-      <div class="narrow">
-        <h2>Sobre el poema</h2>
-        <p>Si quieres, explica aquí de dónde viene el poema…</p>
-      </div>
-    </section>
   </main>
 
   <div data-include="pager"></div>
