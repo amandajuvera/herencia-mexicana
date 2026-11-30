@@ -91,10 +91,6 @@ function footerHTML(creditLine) {
         ${NAV.map(([h, t]) => `<p><a href="${h}">${t}</a></p>`).join("")}
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>${creditLine}</p>
-      <p>University of Michigan · LSA</p>
-    </div>
   </footer>`;
 }
 
