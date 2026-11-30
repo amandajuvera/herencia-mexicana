@@ -41,9 +41,6 @@ const headerHTML = `
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <a href="index.html" class="brand">Amanda Juvera</a>
-    <nav class="top-nav" aria-label="Principal">
-      ${NAV.map(([h, t]) => `<a href="${h}"${current(h)}>${t}</a>`).join("")}
-    </nav>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span><span></span>
     </button>

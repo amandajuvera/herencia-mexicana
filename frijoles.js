@@ -126,7 +126,7 @@
           );
         }
       });
-      status.textContent = "Ahora, a limpiarlos: arrastra cada uno a la olla o a la basura.";
+      status.textContent = "Arrastra los buenos a la olla y los malos a la basura.";
       updateCount();
     });
   }
