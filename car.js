@@ -9,7 +9,7 @@
   const eject = document.getElementById("eject");
   const video = document.getElementById("carVideo");
 
-  const REST = { x: 1000, y: 610 };     // where the CD sits on the dash (scene units)
+  const REST = { x: 960, y: 650 };     // where the CD sits on the dash (scene units)
   const SLOT = { x: 630, y: 444 };      // the CD slot
   const SLOT_ZONE = { l: 470, r: 790, t: 395, b: 530 };
   const tracks = [...document.querySelectorAll(".track")];
@@ -171,7 +171,7 @@
 
   // tap / Enter on the CD also puts it in
   function slideIn(at = 0) {
-    const from = { left: disc.style.left || "83.33%", top: disc.style.top || "80.26%" };
+    const from = { left: disc.style.left || "80%", top: disc.style.top || "85.53%" };
     place(SLOT);
     disc.animate([from, { left: disc.style.left, top: disc.style.top }], { duration: 400, easing: "ease-in-out" })
       .finished.then(() => insert(at));

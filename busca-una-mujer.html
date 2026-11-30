@@ -50,24 +50,25 @@
     }
     .car-title .page-title { font-size: clamp(2.4rem, 7vw, 5.8rem); color: var(--ink); text-shadow: 0 0 24px rgba(244, 242, 238, 0.9); }
     .car-title .page-sub { color: #3d4152; font-size: clamp(0.85rem, 1.6vw, 1.15rem); text-shadow: 0 0 12px rgba(244, 242, 238, 0.9); }
-    .car.playing .car-title { opacity: 0; }
 
     /* the music video shows up in the windshield */
+    /* small dashboard screen where the song plays */
     .car-video {
       position: absolute;
-      left: calc(360 / 1200 * 100%);
-      top: calc(100 / 760 * 100%);
-      width: calc(480 / 1200 * 100%);
+      left: calc(832 / 1200 * 100%);
+      top: calc(418 / 760 * 100%);
+      width: calc(216 / 1200 * 100%);
       aspect-ratio: 16 / 9;
       z-index: 2;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.8s ease;
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+      background: #0b0d12;
+      display: grid;
+      place-items: center;
+      color: #5d6577;
+      font-size: clamp(8px, 1.4vw, 18px);
     }
-    .car.playing .car-video.has-video { opacity: 1; pointer-events: auto; }
+    .car-video:empty::before { content: "♪"; }
     .car-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 
     /* stereo display */
@@ -126,9 +127,9 @@
     /* the CD you pick up */
     .disc {
       position: absolute;
-      left: calc(1000 / 1200 * 100%);
-      top: calc(610 / 760 * 100%);
-      width: calc(150 / 1200 * 100%);
+      left: calc(960 / 1200 * 100%);
+      top: calc(650 / 760 * 100%);
+      width: calc(140 / 1200 * 100%);
       aspect-ratio: 1;
       transform: translate(-50%, -50%);
       z-index: 4;
@@ -280,11 +281,8 @@
             <path d="M225 505 L195 478"/><path d="M375 505 L398 474"/>
           </g>
 
-          <!-- vents -->
-          <g fill="#5e452f" stroke="#3d2c1e" stroke-width="2">
-            <rect x="830" y="430" width="170" height="52" rx="8"/>
-          </g>
-          <path d="M840 446 H990 M840 458 H990 M840 470 H990" stroke="#3d2c1e" stroke-width="3"/>
+          <!-- dashboard screen bezel -->
+          <rect x="820" y="408" width="240" height="142" rx="10" fill="#1b1612" stroke="#3d2c1e" stroke-width="2"/>
 
           <!-- stereo -->
           <rect x="480" y="420" width="300" height="148" rx="10" fill="#0c0c0f" stroke="#3a3a44" stroke-width="2"/>
@@ -393,7 +391,7 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
-  <script src="layout.js?v=1796075114"></script>
-  <script src="car.js?v=1796075114"></script>
+  <script src="layout.js?v=1796075345"></script>
+  <script src="car.js?v=1796075345"></script>
 </body>
 </html>
