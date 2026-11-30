@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agradecimientos y créditos | Amanda Juvera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .thanks-list {
+      list-style: none;
+      padding: 0;
+      margin: 2rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .thanks-list li { border-top: 1px solid var(--line); padding-top: 0.9rem; }
+    .thanks-list strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.25rem; }
+    .thanks-list span { font-size: 0.95rem; color: var(--muted); }
+
+    /* MLA 9: hanging indent */
+    .works-cited { list-style: none; padding: 0; margin: 2rem 0 0; }
+    .works-cited li {
+      padding-left: 2.5rem;
+      text-indent: -2.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+      overflow-wrap: anywhere;
+    }
+    .works-cited li a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div data-include="header"></div>
+
+  <main id="main">
+    <header class="page-hero">
+      <p class="eyebrow">Gracias</p>
+      <h1 class="page-title">Agradecimientos</h1>
+      <p class="page-sub">y créditos de los recursos</p>
+    </header>
+
+    <!-- ===== Agradecimientos ===== -->
+    <section class="block alt">
+      <div class="narrow">
+        <h2>Agradecimientos</h2>
+        <p>Un párrafo corto para agradecer a las personas que te apoyaron…</p>
+        <ul class="thanks-list">
+          <li><strong>Nombre</strong><span>Por qué le agradeces</span></li>
+          <li><strong>Nombre</strong><span>Por qué le agradeces</span></li>
+          <li><strong>Nombre</strong><span>Por qué le agradeces</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Créditos (MLA 9, orden alfabético) ===== -->
+    <section class="block">
+      <div class="narrow">
+        <h2>Obras citadas</h2>
+        <p class="game-hint">Las entradas se ordenan alfabéticamente solas.</p>
+        <!-- Add entries in any order; layout.js sorts them A→Z.
+             Wrap titles in <i>…</i>. Generate the citations at citethisforme.com (MLA 9). -->
+        <ol class="works-cited" data-sort>
+          <li>Juvera, Amanda. <i>Foto de mi presentación personal</i>. 2026. Fotografía personal.</li>
+          <li>Apellido, Nombre. "Título de la foto." <i>Wikimedia Commons</i>, fecha, <a href="#">URL</a>.</li>
+          <li>Fotógrafe. "Título de la foto de portada." <i>Pexels</i>, fecha, <a href="#">URL</a>.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="pager"></div>
+  <div data-include="footer"></div>
+  <script src="layout.js"></script>
+  <script>
+    // Alphabetical order (Spanish rules, ignoring accents and quotes)
+    document.querySelectorAll("[data-sort]").forEach((list) => {
+      const coll = new Intl.Collator("es", { sensitivity: "base" });
+      const key = (li) => li.textContent.replace(/^["“'«\s]+/, "");
+      [...list.children].sort((a, b) => coll.compare(key(a), key(b))).forEach((li) => list.appendChild(li));
+    });
+  </script>
+</body>
+</html>

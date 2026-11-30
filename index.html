@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi herencia mexicana | Amanda Juvera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div data-include="header"></div>
+
+  <main id="main">
+    <!-- ===== Portada ===== -->
+    <section class="hero">
+      <div class="hero-bg" role="img" aria-label="Calle empedrada con casas coloniales y una iglesia al fondo"></div>
+      <h1 class="hero-title">
+        <span>Mi herencia</span>
+        <span>mexicana</span>
+      </h1>
+      <a href="#introduccion" class="scroll-cue" aria-label="Ir a la introducción">↓</a>
+    </section>
+
+    <!-- ===== Introducción (80–100 palabras) ===== -->
+    <section class="block" id="introduccion">
+      <div class="narrow center">
+        <p class="eyebrow">Bienvenides</p>
+        <h2>Introducción</h2>
+        <p>Aquí va tu introducción…</p>
+      </div>
+    </section>
+
+    <!-- ===== Presentación personal (7–80 palabras) ===== -->
+    <section class="block alt" id="presentacion">
+      <div class="container split">
+        <figure class="photo-slot portrait" data-placeholder="Tu foto aquí (images/yo.jpg)">
+          <img src="images/yo.jpg" alt="Foto de Amanda Juvera">
+          <figcaption>Pie de foto · Foto: ___</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">¿Quién soy?</p>
+          <h2>Presentación personal</h2>
+          <p>¡Hola!</p>
+          <p>Soy Amanda, estudiante de ciencias de la computación en la Universidad de Michigan. Mis papás son de México: mi mamá es de Mexicali y mi papá es de Sonora. Yo nací y crecí en Estados Unidos, pero mi herencia mexicana es parte de quien soy...</p>
+          <a href="poema.html" class="btn">Empezar el recorrido →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="pager"></div>
+  <div data-include="footer" data-credit="Foto de portada: ___ (fuente, licencia)"></div>
+  <script src="layout.js"></script>
+</body>
+</html>

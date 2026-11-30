@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busca una mujer | Amanda Juvera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .cd-hero {
+      background: radial-gradient(ellipse 60% 70% at 50% 0%, #2a2a2e 0%, transparent 70%);
+    }
+    .cd-hero .page-title { text-shadow: 0 0 30px rgba(255, 255, 255, 0.15); }
+
+    /* ---------- The CD ---------- */
+    .cd-wrap { display: grid; place-items: center; gap: 1rem; }
+    .cd {
+      --size: min(340px, 78vw);
+      position: relative;
+      width: var(--size);
+      aspect-ratio: 1;
+      border: 0;
+      padding: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      /* iridescent data side (cool tones only) */
+      background:
+        radial-gradient(circle, transparent 0 17%, rgba(255,255,255,.35) 17.5% 18%, transparent 18.5%),
+        conic-gradient(from 20deg,
+          #d9dbe0, #b9c7e6, #d9dbe0, #c8b8e0, #e6e8ec,
+          #a9d6cf, #d9dbe0, #e2bfd0, #d9dbe0, #b9c7e6, #d9dbe0);
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      animation: spin 4s linear infinite;
+      animation-play-state: paused;
+    }
+    .cd.playing { animation-play-state: running; }
+    /* clear plastic hub + hole */
+    .cd::before {
+      content: "";
+      position: absolute;
+      inset: 33%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--bg) 0 30%, rgba(255,255,255,.12) 31% 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.3);
+    }
+    /* light glare that stays still while the disc turns */
+    .cd-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,.45) 0%, transparent 35%, transparent 65%, rgba(255,255,255,.2) 100%);
+      pointer-events: none;
+    }
+    .cd-holder { position: relative; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .cd-hint { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    .tracklist {
+      columns: 2;
+      column-gap: 2.5rem;
+      padding-left: 1.5rem;
+      margin: 1.5rem 0 0;
+    }
+    .tracklist li { padding: 0.35rem 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
+    .tracklist li.fav { color: var(--accent); }
+    .tracklist li.fav::after { content: " ★"; }
+    @media (max-width: 520px) { .tracklist { columns: 1; } }
+
+    .song-card { border: 1px solid var(--line); background: var(--bg-alt); padding: clamp(1.25rem, 3vw, 2rem); }
+    .song-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 0.5rem 1rem; margin-top: 1rem; font-size: 0.9rem; color: var(--muted);
+    }
+    .song-meta strong { color: var(--ink); font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; }
+  </style>
+</head>
+<body class="theme-noche">
+  <div data-include="header"></div>
+
+  <main id="main">
+    <header class="page-hero cd-hero">
+      <p class="eyebrow">Artefacto · Homenaje</p>
+      <h1 class="page-title">Busca una mujer</h1>
+      <p class="page-sub">El CD de Luis Miguel · 1988</p>
+    </header>
+
+    <!-- ===== CD + texto ===== -->
+    <section class="block">
+      <div class="container split">
+        <div class="cd-wrap">
+          <div class="cd-holder">
+            <button class="cd" id="cd" aria-pressed="false" aria-label="Girar el disco"></button>
+            <span class="cd-glare" aria-hidden="true"></span>
+          </div>
+          <p class="cd-hint">Toca el disco para ponerlo a girar.</p>
+        </div>
+
+        <!-- Texto (150 o 300 palabras, según tu división) -->
+        <div>
+          <p class="eyebrow">Por qué este CD es importante para mí</p>
+          <h2>Título de tu texto</h2>
+          <p>Aquí va tu texto sobre el CD…</p>
+          <p>Segundo párrafo…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Canción favorita ===== -->
+    <section class="block alt">
+      <div class="narrow">
+        <p class="eyebrow">Escucha</p>
+        <h2>Mi canción favorita del disco</h2>
+        <div class="song-card">
+          <!-- Official video ID from YouTube: youtube.com/watch?v=ABC123 → data-youtube="ABC123" -->
+          <div class="video" data-youtube="PEGA_AQUI_EL_ID" data-title="Luis Miguel — título de la canción"></div>
+          <div class="song-meta">
+            <strong>Título de la canción</strong>
+            <span>Busca una mujer · 1988</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Lista de canciones ===== -->
+    <section class="block">
+      <div class="narrow">
+        <p class="eyebrow">Lado A, lado B</p>
+        <h2>Las canciones</h2>
+        <!-- Copy the track list from the back of your CD. Add class="fav" to your favorite. -->
+        <p>Las canciones del disco, en orden. La estrella marca mi favorita.</p>
+        <ol class="tracklist">
+          <li>Canción</li><li>Canción</li><li>Canción</li><li class="fav">Canción</li><li>Canción</li>
+          <li>Canción</li><li>Canción</li><li>Canción</li><li>Canción</li><li>Canción</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Foto de tu CD ===== -->
+    <section class="block alt">
+      <div class="narrow">
+        <figure class="photo-slot wide" data-placeholder="Foto de tu propio CD (images/cd.jpg)">
+          <img src="images/cd.jpg" alt="El CD Busca una mujer de Luis Miguel en casa de mi familia">
+          <figcaption>Pie de foto · Foto: Amanda Juvera</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="pager"></div>
+  <div data-include="footer"></div>
+  <script src="layout.js"></script>
+  <script>
+    const cd = document.getElementById("cd");
+    cd.addEventListener("click", () => {
+      const on = cd.classList.toggle("playing");
+      cd.setAttribute("aria-pressed", String(on));
+      cd.setAttribute("aria-label", on ? "Detener el disco" : "Girar el disco");
+    });
+  </script>
+</body>
+</html>

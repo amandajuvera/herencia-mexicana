@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infantil · Poema a mi español | Amanda Juvera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .poem {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+      line-height: 1.9;
+      text-align: center;
+    }
+    .stanza { margin: 0 auto 2.25rem; max-width: none; }
+    .ornament {
+      display: block;
+      margin: 2.5rem auto;
+      width: 120px;
+      color: var(--accent);
+    }
+    .poem-note { font-size: 0.95rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div data-include="header"></div>
+
+  <main id="main">
+    <header class="page-hero">
+      <p class="eyebrow">Artefacto · Poema</p>
+      <h1 class="page-title">Infantil</h1>
+      <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
+    </header>
+
+    <section class="block alt">
+      <div class="narrow">
+        <!-- Poema: 40–500 palabras. Una <p class="stanza"> por estrofa, <br> entre versos. -->
+        <div class="poem">
+          <p class="stanza">
+            Mi español es hielo cerrado en el tiempo<br>
+            Cuando tenía seis años y empecé la escuela,<br>
+            Aprendí que los niños no hablaban como mi papá, mi mamá o mis abuelos.<br>
+            Pero, como la lista de ingredientes de mi cereal.
+          </p>
+
+          <p class="stanza">
+            Mi español se habla en un tono más alto,<br>
+            como un cubierto raspando un plato<br>
+            o un niño llorando.
+          </p>
+
+          <p class="stanza">
+            Mi español depende de mis papás para todo.<br>
+            Quiere que mi papá regrese a casa.<br>
+            Quiere que mi mamá peine mi cabello en trenzas.
+          </p>
+
+          <p class="stanza">
+            Mi español no entiende por qué me siento deprimida.<br>
+            No habla de las cosas que me duelen.<br>
+            Tira lápices y libros en el cuarto.
+          </p>
+
+          <svg class="ornament" viewBox="0 0 120 12" aria-hidden="true">
+            <path d="M0 6h48M72 6h48" stroke="currentColor" stroke-width="1"/>
+            <path d="M60 1l5 5-5 5-5-5z" fill="none" stroke="currentColor"/>
+          </svg>
+
+          <p class="stanza">
+            Mi español te dice que te calles.<br>
+            Le parece que tu corte de pelo es feo.<br>
+            Te cuenta secretos de otras personas.
+          </p>
+
+          <p class="stanza">
+            Mi español forma figuras en las nubes,<br>
+            piensa que las gotas de lluvia compiten,<br>
+            recoge malas hierbas pensando que son flores.
+          </p>
+
+          <p class="stanza">
+            Mi español no piensa en ti.<br>
+            No sé cómo ves el mundo o este poema.<br>
+            No quiere darte algo mío.
+          </p>
+
+          <p class="stanza">
+            Mi español se está derritiendo.<br>
+            Ya no habla como hablaba antes de empezar la escuela.<br>
+            No puedo hablar de todo con mi papá, mi mamá o mis abuelos.<br>
+            Es tan simple como la lista de ingredientes de un cereal.
+          </p>
+        </div>
+
+        <!-- Opcional: tu voz leyendo el poema. Borra este bloque si no lo usas. -->
+        <div class="center">
+          <p class="poema-note poem-note">Escúchalo en mi voz:</p>
+          <audio controls preload="none" src="audio/poema.mp3" style="width:100%;max-width:420px;margin:0 auto;display:block"></audio>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflexión corta sobre el poema (opcional) -->
+    <section class="block">
+      <div class="narrow">
+        <h2>Sobre el poema</h2>
+        <p>Si quieres, explica aquí de dónde viene el poema…</p>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="pager"></div>
+  <div data-include="footer"></div>
+  <script src="layout.js"></script>
+</body>
+</html>
