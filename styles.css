@@ -48,6 +48,7 @@ p { max-width: 65ch; }
 
 .container { width: min(var(--max), 100% - 3rem); margin-inline: auto; }
 .narrow { width: min(680px, 100% - 3rem); margin-inline: auto; }
+.intro-text { width: min(500px, 100% - 3rem); }
 
 .visually-hidden {
   position: absolute !important;
