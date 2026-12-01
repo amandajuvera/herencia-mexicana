@@ -79,7 +79,7 @@ function footerHTML(creditLine) {
       <div class="footer-col">
         <h3>Curso</h3>
         <p>Español 278</p>
-        <p>Prof. Calixto</p>
+        <p>Prof. Tatiana Calixto</p>
         <p>Otoño 2026</p>
       </div>
       <div class="footer-col">
