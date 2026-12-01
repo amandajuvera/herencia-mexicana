@@ -169,6 +169,9 @@
     }
 
     /* ================= Below the car ================= */
+    .cd-photo { max-width: 460px; margin-inline: auto; }
+    .cd-photo img { aspect-ratio: auto; }
+
     /* the back of the jewel case */
     .back-card {
       border: 1px solid var(--line);
@@ -380,9 +383,9 @@
     <!-- ===== Foto de tu CD ===== -->
     <section class="block">
       <div class="narrow">
-        <figure class="photo-slot wide" data-placeholder="Foto de tu propio CD (images/cd.jpg)">
-          <img src="images/cd.jpg" alt="El CD Busca una mujer de Luis Miguel en casa de mi familia">
-          <figcaption>Pie de foto · Foto: Amanda Juvera</figcaption>
+        <figure class="photo-slot cd-photo" data-placeholder="Foto de tu propio CD (images/cd.jpg)">
+          <img src="images/cd.jpg" alt="Mi copia del CD Busca una mujer de Luis Miguel">
+          <figcaption>Mi CD de <i>Busca una mujer</i> · Foto: Amanda Juvera</figcaption>
         </figure>
       </div>
     </section>
