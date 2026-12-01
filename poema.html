@@ -19,17 +19,18 @@
     .stanza { margin: 0 0 1.9rem; max-width: none; }
     .poem-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
       gap: clamp(2rem, 5vw, 4rem);
-      align-items: start;
     }
-    .poem-photos {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 1.25rem;
-      padding-top: 1rem;
+    /* photos spread evenly from the top of the poem to the bottom, zig-zagging */
+    .poem-photos { position: relative; min-height: 100%; }
+    .poem-photos .polaroid {
+      position: absolute;
+      width: 200px;
+      top: calc((100% - 250px) * var(--i) / 4);
     }
-    .poem-photos .polaroid:nth-child(even) { transform: rotate(-2deg); margin-top: 1.5rem; }
+    .poem-photos .polaroid:nth-child(odd)  { left: 0; }
+    .poem-photos .polaroid:nth-child(even) { right: 0; transform: rotate(-2deg); }
     @media (min-width: 1000px) { .stanza { white-space: nowrap; } }   /* every verse on one line */
 
     /* childhood photos as little polaroids */
@@ -43,9 +44,13 @@
     .polaroid.empty::before { aspect-ratio: 1; }
     .polaroid figcaption { font-family: var(--font-sans); margin-top: 0.6rem; }
 
-
+    /* phones: poem first, then the photos in two columns */
     @media (max-width: 760px) {
-    </style>
+      .poem-layout { grid-template-columns: 1fr; }
+      .poem-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      .poem-photos .polaroid { position: static; width: auto; }
+    }
+  </style>
 </head>
 <body>
   <div data-include="header"></div>
@@ -110,23 +115,23 @@
             </p>
           </div>
           <div class="poem-photos">
-            <figure class="photo-slot polaroid" data-placeholder="images/nina-3.jpg">
+            <figure class="photo-slot polaroid" style="--i: 0" data-placeholder="images/nina-3.jpg">
               <img src="images/nina-3.jpg?v=3" alt="Amanda de niña con sombrero de paja y un palito en un patio">
               <figcaption>Con mi sombrero · Foto: álbum familiar</figcaption>
             </figure>
-            <figure class="photo-slot polaroid" data-placeholder="images/nina-2.jpg">
+            <figure class="photo-slot polaroid" style="--i: 1" data-placeholder="images/nina-2.jpg">
               <img src="images/nina-2.jpg" alt="Amanda de niña llorando">
               <figcaption>Llorando · Foto: álbum familiar</figcaption>
             </figure>
-            <figure class="photo-slot polaroid" data-placeholder="images/nina-4.jpg">
+            <figure class="photo-slot polaroid" style="--i: 2" data-placeholder="images/nina-4.jpg">
               <img src="images/nina-4.jpg?v=2" alt="Amanda de niña caminando en un jardín">
               <figcaption>En el jardín · Foto: álbum familiar</figcaption>
             </figure>
-            <figure class="photo-slot polaroid" data-placeholder="images/nina-5.jpg">
+            <figure class="photo-slot polaroid" style="--i: 3" data-placeholder="images/nina-5.jpg">
               <img src="images/nina-5.jpg" alt="Amanda de niña montando un caballito de juguete">
               <figcaption>Montando un caballito · Foto: álbum familiar</figcaption>
             </figure>
-            <figure class="photo-slot polaroid" data-placeholder="images/nina-6.jpg">
+            <figure class="photo-slot polaroid" style="--i: 4" data-placeholder="images/nina-6.jpg">
               <img src="images/nina-6.jpg" alt="Amanda de niña riéndose">
               <figcaption>Riéndome · Foto: álbum familiar</figcaption>
             </figure>
