@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796090303">
+  <link rel="stylesheet" href="styles.css?v=1796091480">
   <style>
     /* ===== Fiesta: the whole first screen is the party ===== */
     .party {
@@ -60,6 +60,17 @@
       height: 70px;
       pointer-events: none;
     }
+    /* small Spotify player in the corner of the party */
+    .party-player {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      width: min(300px, calc(100% - 2rem));
+      height: 80px;
+      z-index: 4;
+      cursor: auto;
+    }
+    .party-player iframe { border-radius: 12px; }
     .party-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 4; color: var(--muted); }
     .pinata-box:focus-visible { outline: none; }
     .pinata-box:focus-visible svg { filter: drop-shadow(0 0 6px var(--accent)); }
@@ -169,8 +180,8 @@
       <a href="#texto" class="scroll-cue party-cue" aria-label="Ir al texto">↓</a>
 
       <p class="visually-hidden" id="status" aria-live="polite"></p>
-      <!-- Record yourself or your family singing "Dale, dale, dale" and save it here -->
-      <audio id="song" src="audio/dale-dale-dale.mp3" preload="none" loop></audio>
+      <!-- "Dale, dale, dale (La piñata)" by Do Ríe Mi, on Spotify -->
+      <div class="party-player" id="partyPlayer"><div id="spotifyMount"></div></div>
     </section>
 
     <!-- ===== Texto (300 palabras) ===== -->
@@ -196,7 +207,8 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
-  <script src="layout.js?v=1796090303"></script>
-  <script src="pinata.js?v=1796090303"></script>
+  <script src="layout.js?v=1796091480"></script>
+  <script src="pinata.js?v=1796091480"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>

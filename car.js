@@ -1,22 +1,29 @@
 /* =========================================================
    car.js — pick up the "Busca una mujer" CD and put it in the
-   car stereo. The music video plays in the windshield.
+   car stereo. The album plays on the dashboard Spotify player.
    ========================================================= */
 (() => {
   const car = document.getElementById("car");
   const disc = document.getElementById("disc");
   const lcd = document.getElementById("lcd");
   const eject = document.getElementById("eject");
-  const video = document.getElementById("carVideo");
 
+  const ALBUM = "spotify:album:6JSqwckfTYWbJj4R1fdOOo";   // Busca Una Mujer (1988)
   const REST = { x: 960, y: 650 };     // where the CD sits on the dash (scene units)
-  const SLOT = { x: 630, y: 444 };      // the CD slot
+  const SLOT = { x: 630, y: 444 };     // the CD slot
   const SLOT_ZONE = { l: 470, r: 790, t: 395, b: 530 };
-  const tracks = [...document.querySelectorAll(".track")];
-  let current = 0;
-  let advance = null;
 
   let inside = false;
+
+  /* ---------- Spotify player (official embed, audio only) ---------- */
+  let spotify = null;
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    IFrameAPI.createController(
+      document.getElementById("spotifyMount"),
+      { uri: ALBUM, width: "100%", height: "100%" },
+      (controller) => { spotify = controller; }
+    );
+  };
 
   /* ---------- helpers: scene units ↔ screen ---------- */
   function toScene(clientX, clientY) {
@@ -30,49 +37,14 @@
   function inSlotZone(p) {
     return p.x > SLOT_ZONE.l && p.x < SLOT_ZONE.r && p.y > SLOT_ZONE.t && p.y < SLOT_ZONE.b;
   }
-
-  /* ---------- display ---------- */
   function show(text, scroll = false) {
     lcd.classList.toggle("scroll", scroll);
     lcd.innerHTML = `<span>${text}</span>`;
   }
-  const upper = (t) => t.toLocaleUpperCase("es");
-
-  /* ---------- play a song from the album ---------- */
-  function playTrack(i) {
-    current = (i + tracks.length) % tracks.length;
-    tracks.forEach((t, j) => t.setAttribute("aria-current", String(j === current)));
-    const t = tracks[current];
-    const num = String(current + 1).padStart(2, "0");
-    const title = t.querySelector(".t").textContent;
-    show(`${num} · ${upper(title)} · ${t.dataset.len}`, true);
-    car.classList.add("playing");
-
-    clearTimeout(advance);
-    const id = (t.dataset.youtube || "").trim();
-    if (id) {
-      video.classList.add("has-video");
-      video.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1"
-        title="Luis Miguel — ${title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-      // ask the YouTube player to tell us when the song ends, so the CD moves on to the next track
-      const frame = video.querySelector("iframe");
-      frame.addEventListener("load", () =>
-        frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: "car" }), "*")
-      );
-    } else {
-      // no video yet: the display still runs through the album, song by song
-      video.classList.remove("has-video");
-      video.innerHTML = "";
-      const [m, sec] = t.dataset.len.split(":").map(Number);
-      advance = setTimeout(() => inside && playTrack(current + 1), (m * 60 + sec) * 1000);
-    }
-  }
 
   /* ---------- insert / eject ---------- */
-  let startAt = 0;
-  function insert(at = 0) {
+  function insert() {
     if (inside) return;
-    startAt = at;
     inside = true;
     car.classList.remove("near-slot");
     place(SLOT);
@@ -86,27 +58,30 @@
     ).finished.then(() => disc.classList.add("inside"));
 
     show("CARGANDO…");
-    setTimeout(() => { if (inside) playTrack(startAt); }, 900);
+    // start the album right away (inside the click, so the browser allows audio)
+    if (spotify) spotify.play();
+    setTimeout(() => {
+      if (!inside) return;
+      show("♪ LUIS MIGUEL · BUSCA UNA MUJER · 1988 ♪", true);
+      car.classList.add("playing");
+    }, 900);
   }
 
   function ejectDisc() {
     if (!inside) return;
     inside = false;
-    clearTimeout(advance);
-    tracks.forEach((t) => t.setAttribute("aria-current", "false"));
+    if (spotify) spotify.pause();
     car.classList.remove("playing");
-    video.innerHTML = "";
     show("SIN DISCO");
     disc.classList.remove("inside");
     place(SLOT);
-    const back = disc.animate(
+    disc.animate(
       [
         { transform: "translate(-50%, -50%) scale(.9, .04)", opacity: 0 },
         { transform: "translate(-50%, -20%) scale(1, 1)", opacity: 1 },
       ],
       { duration: 350, easing: "ease-out" }
-    );
-    back.finished.then(() => {
+    ).finished.then(() => {
       place(REST);
       disc.animate(
         [
@@ -118,15 +93,6 @@
     });
   }
   eject.addEventListener("click", ejectDisc);
-
-  // song finished (YouTube player state 0) → next track, like a real CD
-  window.addEventListener("message", (e) => {
-    if (!/youtube/.test(e.origin) || !inside) return;
-    let data;
-    try { data = JSON.parse(e.data); } catch { return; }
-    const state = data?.event === "onStateChange" ? data.info : data?.info?.playerState;
-    if (state === 0) playTrack(current + 1);
-  });
 
   /* ---------- dragging the CD ---------- */
   let drag = null;
@@ -159,7 +125,6 @@
     if (inSlotZone(p)) {
       insert();
     } else {
-      // slide back to the dash
       car.classList.remove("near-slot");
       const from = { left: disc.style.left, top: disc.style.top };
       place(REST);
@@ -170,25 +135,14 @@
   disc.addEventListener("pointercancel", endDrag);
 
   // tap / Enter on the CD also puts it in
-  function slideIn(at = 0) {
+  disc.addEventListener("click", () => {
+    if (justDragged || inside) return;
+    if (spotify) spotify.play();          // start audio during the click itself
     const from = { left: disc.style.left || "80%", top: disc.style.top || "85.53%" };
     place(SLOT);
     disc.animate([from, { left: disc.style.left, top: disc.style.top }], { duration: 400, easing: "ease-in-out" })
-      .finished.then(() => insert(at));
-  }
-  disc.addEventListener("click", () => {
-    if (justDragged || inside) return;
-    slideIn(0);
+      .finished.then(insert);
   });
-
-  // clicking a song on the back of the CD plays it in the car
-  tracks.forEach((t, i) =>
-    t.addEventListener("click", () => {
-      car.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (inside) playTrack(i);
-      else slideIn(i);
-    })
-  );
 
   place(REST);
 })();

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796090303">
+  <link rel="stylesheet" href="styles.css?v=1796091480">
   <style>
     /* ================= Album theme (Busca una mujer, 1988) =================
        Bright white, driftwood tan, stone blue-gray and bold black type. */
@@ -55,10 +55,10 @@
     /* small dashboard screen where the song plays */
     .car-video {
       position: absolute;
-      left: calc(832 / 1200 * 100%);
-      top: calc(418 / 760 * 100%);
-      width: calc(216 / 1200 * 100%);
-      aspect-ratio: 16 / 9;
+      left: calc(806 / 1200 * 100%);
+      top: calc(410 / 760 * 100%);
+      width: calc(298 / 1200 * 100%);
+      aspect-ratio: 298 / 140;
       z-index: 2;
       border-radius: 4px;
       overflow: hidden;
@@ -68,7 +68,7 @@
       color: #5d6577;
       font-size: clamp(8px, 1.4vw, 18px);
     }
-    .car-video:empty::before { content: "♪"; }
+    .car-video iframe { border-radius: 8px; }
     .car-video iframe { width: 100%; height: 100%; border: 0; display: block; }
 
     /* stereo display */
@@ -198,7 +198,6 @@
       color: var(--ink);
       font: inherit;
       text-align: left;
-      cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .track:hover { background: var(--bg); }
@@ -282,7 +281,7 @@
           </g>
 
           <!-- dashboard screen bezel -->
-          <rect x="820" y="408" width="240" height="142" rx="10" fill="#1b1612" stroke="#3d2c1e" stroke-width="2"/>
+          <rect x="796" y="400" width="318" height="160" rx="12" fill="#1b1612" stroke="#3d2c1e" stroke-width="2"/>
 
           <!-- stereo -->
           <rect x="480" y="420" width="300" height="148" rx="10" fill="#0c0c0f" stroke="#3a3a44" stroke-width="2"/>
@@ -313,8 +312,8 @@
           <p class="page-sub">El CD de Luis Miguel · 1988</p>
         </div>
 
-        <!-- Videos come from the track list below (data-youtube on each song) -->
-        <div class="car-video" id="carVideo"></div>
+        <!-- Spotify player for the album (audio only) -->
+        <div class="car-video" id="carVideo"><div id="spotifyMount"></div></div>
 
         <div class="slot-glow" aria-hidden="true"></div>
         <div class="lcd" id="lcd" aria-live="polite"><span>SIN DISCO</span></div>
@@ -358,16 +357,16 @@
           <h2 class="back-title">Busca una mujer</h2>
           <!-- To play a song in the car, paste its YouTube ID in data-youtube="bm4uoKmMOcA" -->
           <ol class="tracks">
-          <li><button class="track" data-youtube="s0GL5u2EIh4" data-len="3:55"><span class="n">01</span><span class="t">Fría como el viento</span><span class="dots"></span><span class="len">3:55</span> <span class="single" title="Sencillo">●</span></button></li>
-          <li><button class="track" data-youtube="EoPJdXAzDs8" data-len="4:05"><span class="n">02</span><span class="t">Esa niña</span><span class="dots"></span><span class="len">4:05</span></button></li>
-          <li><button class="track" data-youtube="3w9lX4iI-qU" data-len="3:56"><span class="n">03</span><span class="t">Culpable o no (Miénteme como siempre)</span><span class="dots"></span><span class="len">3:56</span> <span class="single" title="Sencillo">●</span></button></li>
-          <li><button class="track" data-youtube="ytE0An3VjNg" data-len="3:34"><span class="n">04</span><span class="t">Un hombre busca una mujer</span><span class="dots"></span><span class="len">3:34</span> <span class="single" title="Sencillo">●</span></button></li>
-          <li><button class="track" data-youtube="Y3DUkZSgiww" data-len="4:25"><span class="n">05</span><span class="t">La incondicional</span><span class="dots"></span><span class="len">4:25</span> <span class="single" title="Sencillo">●</span></button></li>
-          <li><button class="track" data-youtube="PkEOyOzWXG8" data-len="3:35"><span class="n">06</span><span class="t">Separados</span><span class="dots"></span><span class="len">3:35</span> <span class="single" title="Sencillo">●</span></button></li>
-          <li><button class="track" data-youtube="VKxmLyphctE" data-len="4:00"><span class="n">07</span><span class="t">Por favor, señora</span><span class="dots"></span><span class="len">4:00</span></button></li>
-          <li><button class="track" data-youtube="mdT_H3vs4vI" data-len="3:57"><span class="n">08</span><span class="t">Pupilas de gato</span><span class="dots"></span><span class="len">3:57</span></button></li>
-          <li><button class="track" data-youtube="XqsYfRi0vQA" data-len="3:14"><span class="n">09</span><span class="t">El primero</span><span class="dots"></span><span class="len">3:14</span></button></li>
-          <li><button class="track" data-youtube="" data-len="4:12"><span class="n">10</span><span class="t">Soy un perdedor</span><span class="dots"></span><span class="len">4:12</span></button></li>
+          <li><div class="track" data-len="3:55"><span class="n">01</span><span class="t">Fría como el viento</span><span class="dots"></span><span class="len">3:55</span> <span class="single" title="Sencillo">●</span></div></li>
+          <li><div class="track" data-len="4:05"><span class="n">02</span><span class="t">Esa niña</span><span class="dots"></span><span class="len">4:05</span></div></li>
+          <li><div class="track" data-len="3:56"><span class="n">03</span><span class="t">Culpable o no (Miénteme como siempre)</span><span class="dots"></span><span class="len">3:56</span> <span class="single" title="Sencillo">●</span></div></li>
+          <li><div class="track" data-len="3:34"><span class="n">04</span><span class="t">Un hombre busca una mujer</span><span class="dots"></span><span class="len">3:34</span> <span class="single" title="Sencillo">●</span></div></li>
+          <li><div class="track" data-len="4:25"><span class="n">05</span><span class="t">La incondicional</span><span class="dots"></span><span class="len">4:25</span> <span class="single" title="Sencillo">●</span></div></li>
+          <li><div class="track" data-len="3:35"><span class="n">06</span><span class="t">Separados</span><span class="dots"></span><span class="len">3:35</span> <span class="single" title="Sencillo">●</span></div></li>
+          <li><div class="track" data-len="4:00"><span class="n">07</span><span class="t">Por favor, señora</span><span class="dots"></span><span class="len">4:00</span></div></li>
+          <li><div class="track" data-len="3:57"><span class="n">08</span><span class="t">Pupilas de gato</span><span class="dots"></span><span class="len">3:57</span></div></li>
+          <li><div class="track" data-len="3:14"><span class="n">09</span><span class="t">El primero</span><span class="dots"></span><span class="len">3:14</span></div></li>
+          <li><div class="track" data-len="4:12"><span class="n">10</span><span class="t">Soy un perdedor</span><span class="dots"></span><span class="len">4:12</span></div></li>
           </ol>
           <div class="back-fine">
             <p><span class="single">●</span> Sencillo</p>
@@ -391,7 +390,8 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
-  <script src="layout.js?v=1796090303"></script>
-  <script src="car.js?v=1796090303"></script>
+  <script src="layout.js?v=1796091480"></script>
+  <script src="car.js?v=1796091480"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>

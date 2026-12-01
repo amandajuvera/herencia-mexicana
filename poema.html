@@ -7,23 +7,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796090303">
+  <link rel="stylesheet" href="styles.css?v=1796091480">
   <style>
     .poem {
       font-family: var(--font-serif);
       font-size: clamp(1rem, 1.4vw, 1.12rem);
       line-height: 1.9;
     }
-    .pair {
+    .poem-flow { padding: 1rem 0; }
+    .poem-flow::after { content: ""; display: block; clear: both; }
+    .stanza { margin: 0 0 1.9rem; max-width: none; }
+    .poem-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-      gap: 2rem clamp(2rem, 6vw, 5rem);
-      align-items: center;
-      padding: 1.5rem 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
     }
-    .stanza { margin: 0 0 1.75rem; max-width: none; }
+    .poem-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 1.25rem;
+      padding-top: 1rem;
+    }
+    .poem-photos .polaroid:nth-child(even) { transform: rotate(-2deg); margin-top: 1.5rem; }
     @media (min-width: 1000px) { .stanza { white-space: nowrap; } }   /* every verse on one line */
-    .stanza:last-child { margin-bottom: 0; }
 
     /* childhood photos as little polaroids */
     .polaroid {
@@ -32,17 +39,13 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
       transform: rotate(2deg);
     }
-    .pair:nth-child(even) .polaroid { transform: rotate(-2deg); }
     .polaroid img { aspect-ratio: 1; object-position: center 30%; }
     .polaroid.empty::before { aspect-ratio: 1; }
     .polaroid figcaption { font-family: var(--font-sans); margin-top: 0.6rem; }
 
 
     @media (max-width: 760px) {
-      .pair { grid-template-columns: 1fr; }
-      .polaroid { max-width: 260px; }
-    }
-  </style>
+    </style>
 </head>
 <body>
   <div data-include="header"></div>
@@ -55,25 +58,15 @@
 
     <section class="block alt">
       <div class="container poem">
-<!-- Poema: una <p class="stanza"> por estrofa, <br> entre versos.
-     Cada .pair = un grupo de estrofas + 1 foto de tu infancia. -->
-        <div class="pair">
-          <div class="stanzas">
+<!-- Poema: una <p class="stanza"> por estrofa, <br> entre versos. Fotos a la derecha. -->
+        <div class="poem-layout">
+          <div class="poem-flow">
             <p class="stanza">
               Mi español es hielo congelado en el tiempo.<br>
               Cuando tenía cinco años y empecé la escuela,<br>
               Aprendí que los niños no hablaban como mi papá, mi mamá o mis abuelos,<br>
               Pero como la lista de ingredientes de mi cereal.
             </p>
-          </div>
-          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 1 (images/nina-1.jpg)">
-            <img src="images/nina-1.jpg" alt="Niñas caminando de la mano por una calle de piedra">
-            <figcaption>Caminando por la calle · Foto: álbum familiar</figcaption>
-          </figure>
-        </div>
-
-        <div class="pair">
-          <div class="stanzas">
             <p class="stanza">
               Mi español habla en un tono más alto,<br>
               como un cubierto raspando un plato<br>
@@ -84,15 +77,6 @@
               Quiere que mi papá vuelva a casa.<br>
               Quiere que mi mamá se levante de la cama.
             </p>
-          </div>
-          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 2 (images/nina-2.jpg)">
-            <img src="images/nina-2.jpg" alt="Amanda de niña llorando">
-            <figcaption>Llorando · Foto: álbum familiar</figcaption>
-          </figure>
-        </div>
-
-        <div class="pair">
-          <div class="stanzas">
             <p class="stanza">
               Mi español no entiende por qué me siento deprimida.<br>
               No puede hablar de las cosas que me duelen.<br>
@@ -103,15 +87,6 @@
               Dice cuando te veas fea o gorda<br>
               Te cuenta secretos de otras personas.
             </p>
-          </div>
-          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 3 (images/nina-3.jpg)">
-            <img src="images/nina-3.jpg?v=3" alt="Amanda de niña con sombrero de paja y un palito en un patio">
-            <figcaption>Con mi sombrero · Foto: álbum familiar</figcaption>
-          </figure>
-        </div>
-
-        <div class="pair">
-          <div class="stanzas">
             <p class="stanza">
               Mi español forma figuras en las nubes,<br>
               observa cómo compiten las gotas de lluvia<br>
@@ -122,29 +97,11 @@
               Y tengo 7 monos como mascotas<br>
               Y hay una bruja que me quiere encontrar
             </p>
-          </div>
-          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 4 (images/nina-4.jpg)">
-            <img src="images/nina-4.jpg?v=2" alt="Amanda de niña caminando en un jardín">
-            <figcaption>En el jardín · Foto: álbum familiar</figcaption>
-          </figure>
-        </div>
-
-        <div class="pair">
-          <div class="stanzas">
             <p class="stanza">
               Mi español no piensa en ti.<br>
               No sabe que tienes emociones deseos e inseguridades<br>
               Piense que dejas de existir cuando me dejas
             </p>
-          </div>
-          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 5 (images/nina-5.jpg)">
-            <img src="images/nina-5.jpg" alt="Amanda de niña montando un caballito de juguete">
-            <figcaption>Montando un caballito · Foto: álbum familiar</figcaption>
-          </figure>
-        </div>
-
-        <div class="pair">
-          <div class="stanzas">
             <p class="stanza">
               Mi español se está derritiendo.<br>
               Nunca cumplo seis, siete, ocho … veintiún años.<br>
@@ -152,12 +109,29 @@
               Es la caricatura infantil de mi caja de cereal.
             </p>
           </div>
-          <figure class="photo-slot polaroid" data-placeholder="Foto de niña 6 (images/nina-6.jpg)">
-            <img src="images/nina-6.jpg" alt="Amanda de niña riéndose">
-            <figcaption>Riéndome · Foto: álbum familiar</figcaption>
-          </figure>
+          <div class="poem-photos">
+            <figure class="photo-slot polaroid" data-placeholder="images/nina-3.jpg">
+              <img src="images/nina-3.jpg?v=3" alt="Amanda de niña con sombrero de paja y un palito en un patio">
+              <figcaption>Con mi sombrero · Foto: álbum familiar</figcaption>
+            </figure>
+            <figure class="photo-slot polaroid" data-placeholder="images/nina-2.jpg">
+              <img src="images/nina-2.jpg" alt="Amanda de niña llorando">
+              <figcaption>Llorando · Foto: álbum familiar</figcaption>
+            </figure>
+            <figure class="photo-slot polaroid" data-placeholder="images/nina-4.jpg">
+              <img src="images/nina-4.jpg?v=2" alt="Amanda de niña caminando en un jardín">
+              <figcaption>En el jardín · Foto: álbum familiar</figcaption>
+            </figure>
+            <figure class="photo-slot polaroid" data-placeholder="images/nina-5.jpg">
+              <img src="images/nina-5.jpg" alt="Amanda de niña montando un caballito de juguete">
+              <figcaption>Montando un caballito · Foto: álbum familiar</figcaption>
+            </figure>
+            <figure class="photo-slot polaroid" data-placeholder="images/nina-6.jpg">
+              <img src="images/nina-6.jpg" alt="Amanda de niña riéndose">
+              <figcaption>Riéndome · Foto: álbum familiar</figcaption>
+            </figure>
+          </div>
         </div>
-
       </div>
     </section>
 
@@ -165,6 +139,6 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
-  <script src="layout.js?v=1796090303"></script>
+  <script src="layout.js?v=1796091480"></script>
 </body>
 </html>

@@ -27,7 +27,6 @@
   const cracksG = document.getElementById("cracks");
   const stick = document.getElementById("stick");
   const status = document.getElementById("status");
-  const song = document.getElementById("song");
   const bodyL = document.getElementById("bodyL");
   const bodyR = document.getElementById("bodyR");
 
@@ -148,29 +147,28 @@
   requestAnimationFrame(tick);
 
   /* ---------- Music: starts on the first hit ---------- */
-  function playSong() {
-    song.play().catch(() => {});
-  }
-  function fadeOutSong() {
-    if (song.paused) return;
-    const start = song.volume, t0 = performance.now();
-    (function step(now) {
-      const k = Math.min(1, (now - t0) / 1500);
-      song.volume = start * (1 - k);
-      if (k < 1) requestAnimationFrame(step);
-      else { song.pause(); song.volume = start; song.currentTime = 0; }
-    })(t0);
-  }
+  /* ---------- Song on Spotify: "Dale, dale, dale (La piñata)" ---------- */
+  let spotify = null;
+  window.onSpotifyIframeApiReady = (IFrameAPI) => {
+    IFrameAPI.createController(
+      document.getElementById("spotifyMount"),
+      { uri: "spotify:track:1vhq88z5Fcb5CldC2PpCeg", width: "100%", height: 80 },
+      (controller) => { spotify = controller; }
+    );
+  };
+  function playSong() { if (spotify) spotify.play(); }
+  function fadeOutSong() { if (spotify) spotify.pause(); }
 
   /* ---------- Stick follows the mouse ---------- */
   stage.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
-    stick.classList.toggle("show", !e.target.closest(".party-cue"));
+    stick.classList.toggle("show", !e.target.closest(".party-cue, .party-player"));
     const r = stage.getBoundingClientRect();
     stick.style.transform = `translate(${e.clientX - r.left - 13}px, ${e.clientY - r.top - 4}px) rotate(-38deg)`;
     stick.style.transformOrigin = "13px 4px";
   });
   stage.addEventListener("pointerleave", () => stick.classList.remove("show"));
+  document.getElementById("partyPlayer").addEventListener("pointerenter", () => stick.classList.remove("show"));
 
   /* ---------- Dodge: it jerks away when the stick gets close ---------- */
   let lastDodge = 0;
@@ -211,7 +209,7 @@
 
   /* ---------- Hitting ---------- */
   stage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest(".party-cue")) return;
+    if (e.target.closest(".party-cue, .party-player")) return;
     swingStick();
     // only the round body counts — the cones are just for show
     if (!broken && (e.target.closest("#bodyL") || e.target.closest("#bodyR") || e.target.closest("#cracks"))) hit(e);
