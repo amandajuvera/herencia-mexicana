@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796091480">
+  <link rel="stylesheet" href="styles.css?v=1796091998">
   <style>
     /* ===== Fiesta: the whole first screen is the party ===== */
     .party {
@@ -71,6 +71,9 @@
       cursor: auto;
     }
     .party-player iframe { border-radius: 12px; }
+    /* Spotify only offers its cover color (red here) or black,
+       so a filter tints it to the site's twilight slate */
+    .party-player { filter: grayscale(1) sepia(.35) hue-rotate(185deg) saturate(1.4); }
     .party-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 4; color: var(--muted); }
     .pinata-box:focus-visible { outline: none; }
     .pinata-box:focus-visible svg { filter: drop-shadow(0 0 6px var(--accent)); }
