@@ -28,7 +28,7 @@
     /* Everything inside .car is placed in % of a 1200 × 760 scene */
     .car {
       position: relative;
-      width: min(80%, calc((100svh - var(--header-h)) * 0.8 * 1200 / 760)); container-type: inline-size;
+      width: min(94%, calc((100svh - var(--header-h)) * 0.94 * 1200 / 760)); container-type: inline-size;
       aspect-ratio: 1200 / 760;
     }
     .car > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -227,7 +227,7 @@
         <svg viewBox="0 0 1200 760" aria-hidden="true">
           <defs>
             <clipPath id="windshield">
-              <path d="M90 60 Q600 30 1110 60 L1150 390 L50 390 Z"/>
+              <path d="M25 22 Q600 -2 1175 22 L1200 395 L0 395 Z"/>
             </clipPath>
           </defs>
           <rect width="1200" height="760" fill="#7b7d82"/>
@@ -235,12 +235,11 @@
           <!-- the view: pale sky, soft hills, the road -->
           <g clip-path="url(#windshield)">
             <rect width="1200" height="400" fill="#e9edf0"/>
-            <circle cx="930" cy="120" r="34" fill="#f6efe4" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
             <path d="M0 300 Q200 230 420 290 Q620 330 820 270 Q1000 220 1200 280 V400 H0 Z" fill="#a9b896" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
             <path d="M585 292 L615 292 L960 400 L240 400 Z" fill="#cbbfae" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
             <path class="road-dash" d="M600 296 L600 400" stroke="#f6efe4" stroke-width="5" stroke-dasharray="18 12"/>
           </g>
-          <path d="M90 60 Q600 30 1110 60 L1150 390 L50 390 Z" fill="none" stroke="#1f2333" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M25 22 Q600 -2 1175 22 L1200 395 L0 395 Z" fill="none" stroke="#1f2333" stroke-width="3" stroke-linejoin="round"/>
 
           <!-- dashboard -->
           <path d="M0 410 Q600 360 1200 410 L1200 760 L0 760 Z" fill="#b8a48c" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
