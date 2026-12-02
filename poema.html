@@ -47,56 +47,83 @@
       .poem-photos .polaroid { position: static; width: auto; }
     }
 
-    /* ================= El cielo (primera pantalla) ================= */
+    /* ================= Primera pantalla: el título congelado que se derrite =================
+       «Mi español está congelado» … «Mi español se está derritiendo» */
     .sky {
       position: relative;
       height: max(520px, calc(100svh - var(--header-h)));
       overflow: hidden;
-      background: #dde6ee;   /* cielo azul claro */
+      background: #e4e9ec;   /* azul grisáceo muy claro */
+      display: grid;
+      place-items: center;
       user-select: none;
       -webkit-user-select: none;
+      cursor: default;
     }
     .sky-title {
-      position: absolute;
-      left: 0; right: 0;
-      top: 50%;
-      transform: translateY(-50%);
+      position: relative;
       text-align: center;
+      padding: 2.2rem 3rem 2.4rem;
       z-index: 2;
-      pointer-events: none;
     }
+    .sky-title > * { position: relative; z-index: 1; }
+    @media (max-width: 600px) { .sky-title { padding: 1.6rem 1.4rem 1.8rem; margin-inline: 1.25rem; } }
     .sky-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 3; color: var(--muted); }
 
-    .cloud {
+    /* the block of ice: anchored at the bottom, it loses height as it melts */
+    .ice {
+      position: absolute !important;
+      left: 0; right: 0; bottom: 0;
+      height: calc(var(--left, 1) * 100%);
+      z-index: 2 !important;
+      border: 2px solid #1f2333;
+      border-radius: calc(10px + (1 - var(--left, 1)) * 26px) calc(10px + (1 - var(--left, 1)) * 30px) 10px 10px;
+      background: rgba(214, 228, 236, 0.55);
+      -webkit-backdrop-filter: blur(2.2px);
+              backdrop-filter: blur(2.2px);
+      pointer-events: none;
+    }
+    .ice::before, .ice::after {          /* shine streaks */
+      content: "";
       position: absolute;
-      left: 0;
-      width: var(--w, 220px);
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      z-index: 1;
-      animation: drift var(--t, 70s) linear infinite;
-      animation-delay: var(--d, 0s);
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 99px;
+      transform: rotate(-28deg);
     }
-    .cloud.front { z-index: 3; }
-    .cloud svg { display: block; width: 100%; overflow: visible; }
-    .cloud .puff, .cloud .shape {
-      transform-box: fill-box;
-      transform-origin: center;
-      transition: opacity 0.6s ease, transform 0.6s ease;
+    .ice::before { left: 7%; top: 14%; width: 6px; height: min(60px, 40%); }
+    .ice::after  { left: calc(7% + 14px); top: 18%; width: 3px; height: min(26px, 18%); }
+    .ice[hidden-melted] { border-color: transparent; }
+
+    /* puddle under the ice */
+    .puddle {
+      position: absolute !important;
+      left: 50%;
+      bottom: -1.1rem;
+      width: calc(30% + (1 - var(--left, 1)) * 85%);
+      height: 1.1rem;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(206, 220, 228, 0.9);
+      border: 1.5px solid #1f2333;
+      opacity: calc(0.15 + (1 - var(--left, 1)) * 0.85);
+      z-index: 0 !important;
     }
-    .cloud .shape { opacity: 0; transform: scale(0.7); }
-    .cloud.morph .puff { opacity: 0; transform: scale(1.15); }
-    .cloud.morph .shape { opacity: 1; transform: scale(1); }
-    .cloud:focus-visible { outline: none; }
-    .cloud:focus-visible svg { filter: drop-shadow(0 0 4px var(--accent)); }
-    @keyframes drift {
-      from { transform: translateX(-30vw); }
-      to   { transform: translateX(110vw); }
+    .drip {
+      position: absolute !important;
+      bottom: 0;
+      width: 10px; height: 14px;
+      margin-left: -5px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: #dfe9ef;
+      border: 1.5px solid #1f2333;
+      z-index: 3 !important;
+      pointer-events: none;
+      animation: drip 0.9s ease-in forwards;
     }
-    @media (prefers-reduced-motion: reduce) {
-      .cloud { animation-duration: 240s; }
+    @keyframes drip {
+      0%   { transform: translateY(-2px) scale(0.4); opacity: 0; }
+      25%  { transform: translateY(2px) scale(1); opacity: 1; }
+      100% { transform: translateY(1.3rem) scale(0.9); opacity: 0; }
     }
   </style>
 </head>
@@ -104,32 +131,13 @@
   <div data-include="header"></div>
 
   <main id="main">
-    <!-- ===== El cielo: las nubes se convierten en figuras («forma figuras en las nubes») ===== -->
-    <section class="sky" aria-label="Nubes que forman figuras">
-      <button class="cloud" style="top:8%; --w:230px; --t:80s; --d:-10s" aria-label="Nube que se convierte en una corona">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><path d="M38 100 L46 44 L76 74 L100 30 L124 74 L154 44 L162 100 Z" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M42 88 H158" stroke="#56693f" stroke-width="6"/><circle cx="46" cy="40" r="7" fill="#56693f" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="26" r="8" fill="#7d93b0" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="154" cy="40" r="7" fill="#56693f" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
-      </button>
-      <button class="cloud" style="top:24%; --w:200px; --t:95s; --d:-55s" aria-label="Nube que se convierte en un mono">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><circle cx="62" cy="54" r="16" fill="#b8a48c" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="138" cy="54" r="16" fill="#b8a48c" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="64" r="38" fill="#b8a48c" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="100" cy="80" rx="24" ry="17" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="88" cy="56" r="4" fill="#1f2333"/><circle cx="112" cy="56" r="4" fill="#1f2333"/><path d="M92 84 Q100 90 108 84" stroke="#1f2333" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>
-      </button>
-      <button class="cloud front" style="top:62%; --w:250px; --t:70s; --d:-30s" aria-label="Nube que se convierte en un sombrero de bruja">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><path d="M68 98 L96 22 Q100 12 112 16 L126 26 Q114 26 112 34 L132 98 Z" fill="#7d93b0" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M74 84 L126 84" stroke="#56693f" stroke-width="8"/><ellipse cx="100" cy="98" rx="70" ry="11" fill="#7d93b0" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
-      </button>
-      <button class="cloud" style="top:14%; --w:190px; --t:105s; --d:-80s" aria-label="Nube que se convierte en una flor">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><path d="M100 70 Q96 100 102 118" stroke="#56693f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M101 104 Q114 92 124 100 Q112 110 101 104 Z" fill="#56693f" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="36" r="16" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="124" cy="52" r="16" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="116" cy="78" r="16" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="84" cy="78" r="16" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="76" cy="52" r="16" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="58" r="12" fill="#56693f" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
-      </button>
-      <button class="cloud" style="top:70%; --w:180px; --t:85s; --d:-5s" aria-label="Nube que se convierte en una gota de lluvia">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><path d="M100 14 C100 14 66 60 66 82 A34 34 0 0 0 134 82 C134 60 100 14 100 14 Z" fill="#7d93b0" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M84 80 A18 18 0 0 0 96 100" fill="none" stroke="#f6efe4" stroke-width="4" stroke-linecap="round"/></g></svg>
-      </button>
-      <button class="cloud front" style="top:40%; --w:170px; --t:120s; --d:-100s" aria-label="Nube que se convierte en un mono">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><circle cx="62" cy="54" r="16" fill="#b8a48c" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="138" cy="54" r="16" fill="#b8a48c" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="64" r="38" fill="#b8a48c" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="100" cy="80" rx="24" ry="17" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="88" cy="56" r="4" fill="#1f2333"/><circle cx="112" cy="56" r="4" fill="#1f2333"/><path d="M92 84 Q100 90 108 84" stroke="#1f2333" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>
-      </button>
-      <button class="cloud" style="top:78%; --w:210px; --t:90s; --d:-65s" aria-label="Nube que se convierte en una corona">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><g class="puff"><path d="M44 102 A26 26 0 0 1 46 52 A36 36 0 0 1 116 38 A30 30 0 0 1 164 70 A20 20 0 0 1 162 102 Z" fill="#fbfaf7" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M70 62 A22 22 0 0 1 96 54" fill="none" stroke="#1f2333" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/></g><g class="shape"><path d="M38 100 L46 44 L76 74 L100 30 L124 74 L154 44 L162 100 Z" fill="#f6efe4" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><path d="M42 88 H158" stroke="#56693f" stroke-width="6"/><circle cx="46" cy="40" r="7" fill="#56693f" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="100" cy="26" r="8" fill="#7d93b0" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/><circle cx="154" cy="40" r="7" fill="#56693f" stroke="#1f2333" stroke-width="1.4" stroke-linejoin="round"/></g></svg>
-      </button>
+    <!-- ===== Primera pantalla: el título congelado se derrite («Mi español está congelado / se está derritiendo») ===== -->
+    <section class="sky" id="hielo" aria-label="El título congelado en un bloque de hielo que se derrite">
       <div class="sky-title">
         <h1 class="page-title">Infantil</h1>
         <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
+        <div class="ice" aria-hidden="true"></div>
+        <div class="puddle" aria-hidden="true"></div>
       </div>
       <a href="#poema" class="scroll-cue sky-cue" aria-label="Ir al poema">↓</a>
     </section>
@@ -218,17 +226,51 @@
   <div data-include="pager"></div>
   <div data-include="footer"></div>
   <script>
-    // Hover (or tap) a cloud and it turns into a shape for a moment
-    document.querySelectorAll(".cloud").forEach((c) => {
-      let t;
-      const on = () => { clearTimeout(t); c.classList.add("morph"); };
-      const off = (ms) => { clearTimeout(t); t = setTimeout(() => c.classList.remove("morph"), ms); };
-      c.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") on(); });
-      c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") off(1200); });
-      c.addEventListener("click", () => { on(); off(2500); });
-      c.addEventListener("focus", on);
-      c.addEventListener("blur", () => off(0));
-    });
+    // The ice melts by itself; hovering or holding on it melts it faster.
+    // When it is all melted, it freezes again and starts over.
+    (() => {
+      const scene = document.getElementById("hielo");
+      const box = scene.querySelector(".sky-title");
+      const ice = box.querySelector(".ice");
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const set = (v) => box.style.setProperty("--left", v.toFixed(4));
+      if (reduce) { set(0.55); return; }
+
+      const MELT_SECONDS = 22;     // time to melt with no help
+      let left = 1, fast = false, phase = "melt", hold = 0, last = performance.now(), dripAt = 0;
+
+      scene.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") fast = true; });
+      scene.addEventListener("pointerleave", () => { fast = false; });
+      scene.addEventListener("pointerdown", () => { fast = true; });
+      scene.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") fast = false; });
+
+      function drip() {
+        const d = document.createElement("span");
+        d.className = "drip";
+        d.style.left = (12 + Math.random() * 76) + "%";
+        box.appendChild(d);
+        d.addEventListener("animationend", () => d.remove());
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        if (phase === "melt") {
+          left -= dt / MELT_SECONDS * (fast ? 4 : 1);
+          if (now > dripAt) { drip(); dripAt = now + (fast ? 140 : 450) + Math.random() * 400; }
+          if (left <= 0) { left = 0; phase = "melted"; hold = 0; }
+        } else if (phase === "melted") {
+          hold += dt;
+          if (hold > 3) phase = "freeze";
+        } else {                        // freeze again
+          left += dt / 1.6;
+          if (left >= 1) { left = 1; phase = "melt"; }
+        }
+        ice.style.visibility = left < 0.01 ? "hidden" : "visible";
+        set(left);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
   <script src="layout.js?v=1796232679"></script>
 </body>
