@@ -16,7 +16,7 @@ const NAV = [
 const MENU = [
   ["index.html#introduccion", "Introducción"],
   ["index.html#presentacion", "Presentación personal"],
-  ["poema.html", "Poema a mi español"],
+  ["poema.html", "Poema"],
   ["frijoles.html", "Los frijoles"],
   ["pinata.html", "La piñata"],
   ["busca-una-mujer.html", "Busca una mujer"],
@@ -26,7 +26,7 @@ const MENU = [
 // Reading order for the "anterior / siguiente" links
 const ORDER = [
   ["index.html", "Inicio"],
-  ["poema.html", "Poema a mi español"],
+  ["poema.html", "Poema"],
   ["frijoles.html", "Los frijoles"],
   ["pinata.html", "La piñata"],
   ["busca-una-mujer.html", "Busca una mujer"],
