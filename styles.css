@@ -44,10 +44,10 @@ body {
 img { max-width: 100%; display: block; }
 main { overflow-x: clip; }
 a { color: inherit; }
-p { max-width: 65ch; }
+p { max-width: 540px; }
 
 .container { width: min(var(--max), 100% - 3rem); margin-inline: auto; }
-.narrow { width: min(680px, 100% - 3rem); margin-inline: auto; }
+.narrow { width: min(540px, 100% - 3rem); margin-inline: auto; }
 .intro-text { width: min(500px, 100% - 3rem); }
 
 .visually-hidden {
@@ -190,6 +190,15 @@ p { max-width: 65ch; }
   animation: bob 2s ease-in-out infinite;
 }
 @keyframes bob { 50% { transform: translateY(8px); } }
+.hero-credit {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.9rem;
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+}
 
 /* ============ Encabezado de páginas interiores ============ */
 .page-hero {
