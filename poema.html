@@ -46,18 +46,97 @@
       .poem-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
       .poem-photos .polaroid { position: static; width: auto; }
     }
+
+    /* ================= El cielo (primera pantalla) ================= */
+    .sky {
+      position: relative;
+      height: max(520px, calc(100svh - var(--header-h)));
+      overflow: hidden;
+      background: linear-gradient(to bottom, #7d93b0 0%, #a9b9cc 45%, #dfe3e6 80%, var(--bg) 100%);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .sky-title {
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .sky-title .page-title { text-shadow: 0 0 30px rgba(244, 242, 238, 0.8); }
+    .sky-title .page-sub { color: #3d4152; }
+    .sky-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 3; color: var(--muted); }
+
+    .cloud {
+      position: absolute;
+      left: 0;
+      width: var(--w, 220px);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      z-index: 1;
+      animation: drift var(--t, 70s) linear infinite;
+      animation-delay: var(--d, 0s);
+    }
+    .cloud.front { z-index: 3; }
+    .cloud svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(31, 35, 51, 0.12)); }
+    .cloud .puff, .cloud .shape {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .cloud .shape { opacity: 0; transform: scale(0.7); }
+    .cloud.morph .puff { opacity: 0; transform: scale(1.15); }
+    .cloud.morph .shape { opacity: 1; transform: scale(1); }
+    .cloud:focus-visible { outline: none; }
+    .cloud:focus-visible svg { filter: drop-shadow(0 0 6px #fff); }
+    @keyframes drift {
+      from { transform: translateX(-30vw); }
+      to   { transform: translateX(110vw); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cloud { animation-duration: 240s; }
+    }
   </style>
 </head>
 <body>
   <div data-include="header"></div>
 
   <main id="main">
-    <header class="page-hero">
-      <h1 class="page-title">Infantil</h1>
-      <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
-    </header>
+    <!-- ===== El cielo: las nubes se convierten en figuras («forma figuras en las nubes») ===== -->
+    <section class="sky" aria-label="Nubes que forman figuras">
+      <button class="cloud" style="top:8%; --w:230px; --t:80s; --d:-10s" aria-label="Nube que se convierte en una corona">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><path d="M38 100 L46 42 L76 74 L100 30 L124 74 L154 42 L162 100 Z" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><circle cx="46" cy="38" r="9"/><circle cx="100" cy="24" r="10"/><circle cx="154" cy="38" r="9"/></g></svg>
+      </button>
+      <button class="cloud" style="top:24%; --w:200px; --t:95s; --d:-55s" aria-label="Nube que se convierte en un mono">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><circle cx="62" cy="52" r="17"/><circle cx="138" cy="52" r="17"/><circle cx="100" cy="64" r="38"/><ellipse cx="100" cy="80" rx="24" ry="16" fill="#e6ebf0"/><circle cx="88" cy="56" r="4" fill="#8a97ab"/><circle cx="112" cy="56" r="4" fill="#8a97ab"/><path d="M92 84 Q100 90 108 84" stroke="#8a97ab" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+      </button>
+      <button class="cloud front" style="top:62%; --w:250px; --t:70s; --d:-30s" aria-label="Nube que se convierte en un sombrero de bruja">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><ellipse cx="100" cy="98" rx="70" ry="12"/><path d="M68 98 L96 22 Q100 12 112 16 L126 26 Q114 26 112 34 L132 98 Z" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></g></svg>
+      </button>
+      <button class="cloud" style="top:14%; --w:190px; --t:105s; --d:-80s" aria-label="Nube que se convierte en una flor">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><path d="M100 70 Q96 100 102 118" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="100" cy="36" r="16"/><circle cx="124" cy="52" r="16"/><circle cx="116" cy="78" r="16"/><circle cx="84" cy="78" r="16"/><circle cx="76" cy="52" r="16"/><circle cx="100" cy="58" r="12" fill="#e6ebf0"/></g></svg>
+      </button>
+      <button class="cloud" style="top:70%; --w:180px; --t:85s; --d:-5s" aria-label="Nube que se convierte en una gota de lluvia">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><path d="M100 14 C100 14 66 60 66 82 A34 34 0 0 0 134 82 C134 60 100 14 100 14 Z"/></g></svg>
+      </button>
+      <button class="cloud front" style="top:40%; --w:170px; --t:120s; --d:-100s" aria-label="Nube que se convierte en un mono">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><circle cx="62" cy="52" r="17"/><circle cx="138" cy="52" r="17"/><circle cx="100" cy="64" r="38"/><ellipse cx="100" cy="80" rx="24" ry="16" fill="#e6ebf0"/><circle cx="88" cy="56" r="4" fill="#8a97ab"/><circle cx="112" cy="56" r="4" fill="#8a97ab"/><path d="M92 84 Q100 90 108 84" stroke="#8a97ab" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>
+      </button>
+      <button class="cloud" style="top:78%; --w:210px; --t:90s; --d:-65s" aria-label="Nube que se convierte en una corona">
+        <svg viewBox="0 0 200 120" fill="#fff" aria-hidden="true"><g class="puff"><circle cx="60" cy="70" r="30"/><circle cx="95" cy="52" r="38"/><circle cx="138" cy="62" r="32"/><circle cx="165" cy="80" r="22"/><rect x="40" y="70" width="140" height="32" rx="16"/></g><g class="shape"><path d="M38 100 L46 42 L76 74 L100 30 L124 74 L154 42 L162 100 Z" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><circle cx="46" cy="38" r="9"/><circle cx="100" cy="24" r="10"/><circle cx="154" cy="38" r="9"/></g></svg>
+      </button>
+      <div class="sky-title">
+        <h1 class="page-title">Infantil</h1>
+        <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
+      </div>
+      <a href="#poema" class="scroll-cue sky-cue" aria-label="Ir al poema">↓</a>
+    </section>
 
-    <section class="block alt">
+    <section class="block alt" id="poema">
       <div class="container poem">
 <!-- Poema: una <p class="stanza"> por estrofa, <br> entre versos. Fotos a la derecha. -->
         <div class="poem-layout">
@@ -140,6 +219,19 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
+  <script>
+    // Hover (or tap) a cloud and it turns into a shape for a moment
+    document.querySelectorAll(".cloud").forEach((c) => {
+      let t;
+      const on = () => { clearTimeout(t); c.classList.add("morph"); };
+      const off = (ms) => { clearTimeout(t); t = setTimeout(() => c.classList.remove("morph"), ms); };
+      c.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") on(); });
+      c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") off(1200); });
+      c.addEventListener("click", () => { on(); off(2500); });
+      c.addEventListener("focus", on);
+      c.addEventListener("blur", () => off(0));
+    });
+  </script>
   <script src="layout.js?v=1796232679"></script>
 </body>
 </html>
