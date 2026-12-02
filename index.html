@@ -8,6 +8,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=1796232679">
+  <style>
+    /* ===== Papel picado colgando sobre la portada ===== */
+    .papel {
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 210px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .papel .cuerda { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .flag {
+      position: absolute;
+      top: 0;
+      width: var(--fw, 64px);
+      transform-origin: 50% 0;
+      animation: sway var(--sd, 3.4s) ease-in-out infinite alternate;
+      animation-delay: var(--dl, 0s);
+      pointer-events: auto;
+    }
+    .flag svg { display: block; width: 100%; overflow: visible; }
+    @keyframes sway {
+      from { transform: rotate(calc(var(--amp, 4deg) * -1)); }
+      to   { transform: rotate(var(--amp, 4deg)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .flag { animation: none; } }
+  </style>
 </head>
 <body>
   <div data-include="header"></div>
@@ -16,6 +42,26 @@
     <!-- ===== Portada ===== -->
     <section class="hero">
       <div class="hero-bg" role="img" aria-label="Patio colonial de noche con faroles encendidos, un árbol grande y piso de piedra"></div>
+      <!-- Papel picado: se mueve con la brisa y se agita más al pasar el mouse -->
+      <div class="papel" id="papel" aria-hidden="true">
+        <svg class="cuerda" id="cuerda"><path id="cuerdaPath" fill="none" stroke="#1f2333" stroke-width="1.4"/></svg>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <!-- the cut-out pattern: white = paper, black = holes -->
+          <mask id="picado" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="84">
+            <path d="M0 0 H60 V72 L54 80 L48 72 L42 80 L36 72 L30 80 L24 72 L18 80 L12 72 L6 80 L0 72 Z" fill="#fff"/>
+            <g fill="#000">
+              <circle cx="30" cy="36" r="5"/>
+              <ellipse cx="30" cy="24" rx="3.2" ry="6"/><ellipse cx="30" cy="48" rx="3.2" ry="6"/>
+              <ellipse cx="18" cy="36" rx="6" ry="3.2"/><ellipse cx="42" cy="36" rx="6" ry="3.2"/>
+              <path d="M14 14 l4 4 -4 4 -4 -4z M46 14 l4 4 -4 4 -4 -4z M14 50 l4 4 -4 4 -4 -4z M46 50 l4 4 -4 4 -4 -4z"/>
+              <circle cx="8" cy="8" r="1.8"/><circle cx="20" cy="8" r="1.8"/><circle cx="30" cy="8" r="1.8"/><circle cx="40" cy="8" r="1.8"/><circle cx="52" cy="8" r="1.8"/>
+              <circle cx="8" cy="64" r="1.8"/><circle cx="20" cy="64" r="1.8"/><circle cx="30" cy="64" r="1.8"/><circle cx="40" cy="64" r="1.8"/><circle cx="52" cy="64" r="1.8"/>
+            </g>
+          </mask>
+        </defs>
+      </svg>
       <h1 class="hero-title">
         <span>Mi herencia</span>
         <span>mexicana</span>
@@ -51,6 +97,64 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
+  <script>
+    // ===== Papel picado =====
+    (() => {
+      const box = document.getElementById("papel");
+      const path = document.getElementById("cuerdaPath");
+      const COLORS = ["#56693f", "#7d93b0", "#f6efe4", "#a9b896", "#cbbfae"];
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let flags = [];
+
+      function build() {
+        box.querySelectorAll(".flag").forEach((f) => f.remove());
+        const W = box.clientWidth;
+        const fw = W < 600 ? 44 : 64;
+        const gap = W < 600 ? 8 : 14;
+        const n = Math.floor((W - 20) / (fw + gap));
+        const start = (W - n * (fw + gap) + gap) / 2;
+        const sag = W < 600 ? 22 : 46;
+        const yAt = (x) => 6 + sag * (1 - Math.pow((x - W / 2) / (W / 2), 2));
+        path.setAttribute("d", `M0 6 Q${W / 2} ${6 + sag * 2} ${W} 6`);
+        flags = [];
+        for (let i = 0; i < n; i++) {
+          const x = start + i * (fw + gap);
+          const f = document.createElement("div");
+          f.className = "flag";
+          f.style.left = x + "px";
+          f.style.top = yAt(x + fw / 2) - 2 + "px";
+          f.style.setProperty("--fw", fw + "px");
+          f.style.setProperty("--sd", (2.6 + Math.random() * 1.8).toFixed(2) + "s");
+          f.style.setProperty("--dl", (-Math.random() * 3).toFixed(2) + "s");
+          f.style.setProperty("--amp", (2.5 + Math.random() * 3).toFixed(1) + "deg");
+          const c = COLORS[i % COLORS.length];
+          f.innerHTML = `<svg viewBox="0 0 60 84"><rect width="60" height="84" fill="${c}" mask="url(#picado)"/>
+            <path d="M0 0 H60" stroke="#1f2333" stroke-width="1.4"/></svg>`;
+          box.appendChild(f);
+          flags.push({ el: f, cx: x + fw / 2, last: 0 });
+        }
+      }
+      build();
+      let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+
+      // flutter when the mouse passes by
+      const hero = box.parentElement;
+      hero.addEventListener("pointermove", (e) => {
+        const r = box.getBoundingClientRect();
+        if (e.clientY - r.top > 260) return;
+        const now = performance.now();
+        flags.forEach((f) => {
+          if (Math.abs(e.clientX - r.left - f.cx) > 70 || now - f.last < 700) return;
+          f.last = now;
+          const a = reduced ? 4 : 14;
+          f.el.querySelector("svg").animate(
+            [{ transform: "rotate(0)" }, { transform: `rotate(${a}deg) skewX(-4deg)` }, { transform: `rotate(${-a * 0.6}deg)` }, { transform: `rotate(${a * 0.25}deg)` }, { transform: "rotate(0)" }],
+            { duration: 900, easing: "ease-out", transformOrigin: "50% 0" }
+          );
+        });
+      });
+    })();
+  </script>
   <script src="layout.js?v=1796232679"></script>
 </body>
 </html>
