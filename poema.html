@@ -63,10 +63,11 @@
     .sky-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 3; color: var(--muted); }
     .cereal-stage { display: grid; justify-items: center; gap: 1.1rem; perspective: 1400px; }
     .cereal-stage .page-sub { margin: 0; }
+    .cereal-stage { gap: 1.4rem; padding-bottom: 2.5rem; }
 
     .box {
       position: relative;
-      width: min(340px, 78vw, calc((max(560px, 100svh - var(--header-h)) - 170px) * 360 / 470));
+      width: min(340px, 78vw, calc((max(560px, 100svh - var(--header-h)) - 300px) * 360 / 470));
       aspect-ratio: 360 / 470;
       border: 0; padding: 0; background: none;
       cursor: pointer;
@@ -109,7 +110,8 @@
       padding: 0.15em 0.55em 0.3em;
       line-height: 1;
     }
-    .front .page-title { margin: 0; padding: 0; line-height: 1.05; }
+    .front .logo { font: 800 clamp(1.1rem, 2.4vw, 1.6rem)/1 var(--font-sans); color: #56693f; letter-spacing: 0.02em; padding: 0.35em 0.8em 0.4em; }
+    .sky-title { text-align: center; }
     .front svg { width: 86%; margin-top: auto; display: block; overflow: visible; }
     .front .burst {
       position: absolute; right: 6%; top: 34%;
@@ -160,10 +162,14 @@
     <!-- ===== Primera pantalla: la caja de cereal («Es la caricatura infantil de mi caja de cereal») ===== -->
     <section class="sky" id="caja" aria-label="Una caja de cereal con el título del poema; atrás tiene la lista de ingredientes">
       <div class="cereal-stage">
+        <div class="sky-title">
+          <h1 class="page-title">Infantil</h1>
+          <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
+        </div>
         <button class="box" type="button" aria-label="Voltear la caja de cereal">
           <div class="face front">
             <div class="banner">Cereal de mi niñez</div>
-            <div class="logo"><h1 class="page-title">Infantil</h1></div>
+            <div class="logo" aria-hidden="true">Cerealitos</div>
             <div class="burst" aria-hidden="true">¡Con<br>sabor a<br>5 años!</div>
             <svg viewBox="0 0 300 210" aria-hidden="true">
               <!-- bowl -->
@@ -194,7 +200,6 @@
             <p class="small">Not as good as mamá’s frijoles.</p>
           </div>
         </button>
-        <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
       </div>
       <a href="#poema" class="scroll-cue sky-cue" aria-label="Ir al poema">↓</a>
     </section>
