@@ -19,7 +19,6 @@
   --footer-ink: #e9e6e0;
   --footer-accent: #b8b3aa;   /* piedra clara */
 
-  --font-script: "Ballet", cursive;
   --font-serif: "Bodoni Moda", "Didot", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 
@@ -168,19 +167,16 @@ p { max-width: 540px; }
   position: relative;
   margin: 0;
   text-align: center;
-  font-family: var(--font-script);
+  font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.05;
   color: var(--ink);
-  -webkit-text-stroke: 1px var(--ink);
   text-shadow:
     0 0 18px rgba(244, 242, 238, 0.95),
     0 0 40px rgba(244, 242, 238, 0.85),
     3px 4px 8px rgba(0, 0, 0, 0.25);
 }
-.hero-title span { display: block; word-spacing: 0.15em; }
-.hero-title span:first-child { font-size: clamp(4.2rem, 13vw, 9rem); }
-.hero-title span:last-child  { font-size: clamp(3.2rem, 9.5vw, 6.5rem); margin-top: -0.2em; }
+.hero-title span { display: block; font-size: clamp(3rem, 9vw, 6.5rem); }
 
 .scroll-cue {
   position: absolute;
@@ -209,14 +205,11 @@ p { max-width: 540px; }
 .page-hero .eyebrow { margin-bottom: 0; }
 .page-title {
   margin: 0;
-  font-family: var(--font-script);
+  font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(3.4rem, 9vw, 6.5rem);
+  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
   line-height: 1.1;
-  -webkit-text-stroke: 0.6px currentColor;
-  word-spacing: 0.15em;
-  padding-top: 0.35em;     /* room for Ballet's tall swashes */
-  padding-bottom: 0.4em;   /* and for its long descenders (f, j) */
+  padding-bottom: 0.3em;
 }
 .page-sub {
   margin: 0 auto;
