@@ -3,16 +3,16 @@
    gets pulled around like at a party. Hit it until it breaks.
    ========================================================= */
 (() => {
-  const HITS_TO_BREAK = 8;
+  const HITS_TO_BREAK = 6;
 
   // Difficulty knobs — raise them to make it even harder
-  const PULL = 0.008;          // how hard the rope yanks toward the next spot
+  const PULL = 0.0055;         // how hard the rope yanks toward the next spot
   const DAMP = 0.9;            // lower = snappier
-  const RETARGET = [300, 800]; // ms between yanks (min, max)
-  const DODGE_RADIUS = 1.4;    // × piñata width: how close the stick can get before it dodges
-  const DODGE_FORCE = 14;
-  const DODGE_COOLDOWN = 260;  // ms
-  const SLEEPY = 0.3;          // chance it doesn't react in time (your only hope)
+  const RETARGET = [500, 1200]; // ms between yanks (min, max)
+  const DODGE_RADIUS = 1.1;    // × piñata width: how close the stick can get before it dodges
+  const DODGE_FORCE = 10;
+  const DODGE_COOLDOWN = 500;  // ms
+  const SLEEPY = 0.5;          // chance it doesn't react in time (your only hope)
   const NS = "http://www.w3.org/2000/svg";
   // With "reduce motion" turned on, it still moves (that's the game), just slower and gentler.
   const reduced = window.REDUCED_MOTION;
@@ -130,7 +130,7 @@
       vx *= Math.pow(DAMP, f);
       vy *= Math.pow(DAMP, f);
       // speed limit keeps it fast but smooth (no teleporting)
-      const sp = Math.hypot(vx, vy), MAX = 28;
+      const sp = Math.hypot(vx, vy), MAX = 20;
       if (sp > MAX) { vx *= MAX / sp; vy *= MAX / sp; }
       ax += vx * f;
       ay += vy * f;
