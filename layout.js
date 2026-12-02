@@ -6,9 +6,9 @@
 // Top nav (desktop)
 const NAV = [
   ["poema.html", "Poema"],
+  ["frijoles.html", "Frijoles"],
   ["pinata.html", "Piñata"],
   ["busca-una-mujer.html", "Busca una mujer"],
-  ["frijoles.html", "Frijoles"],
   ["creditos.html", "Créditos"],
 ];
 
@@ -17,9 +17,9 @@ const MENU = [
   ["index.html#introduccion", "Introducción"],
   ["index.html#presentacion", "Presentación personal"],
   ["poema.html", "Poema a mi español"],
+  ["frijoles.html", "Los frijoles"],
   ["pinata.html", "La piñata"],
   ["busca-una-mujer.html", "Busca una mujer"],
-  ["frijoles.html", "Los frijoles"],
   ["creditos.html", "Agradecimientos y créditos"],
 ];
 
@@ -27,9 +27,9 @@ const MENU = [
 const ORDER = [
   ["index.html", "Inicio"],
   ["poema.html", "Poema a mi español"],
+  ["frijoles.html", "Los frijoles"],
   ["pinata.html", "La piñata"],
   ["busca-una-mujer.html", "Busca una mujer"],
-  ["frijoles.html", "Los frijoles"],
   ["creditos.html", "Agradecimientos y créditos"],
 ];
 
