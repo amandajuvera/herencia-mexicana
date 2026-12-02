@@ -67,7 +67,7 @@
           <li>«¿Qué significan los 7 picos de la piñata mexicana?» <i>Expansión</i>, 15 dic. 2023, <a href="https://expansion.mx/tendencias/2023/12/15/significado-7-picos-pinata-mexicana">expansion.mx/tendencias/2023/12/15/significado-7-picos-pinata-mexicana</a>.</li>
           <li>Juvera, Amanda. <i>Foto de portada: patio colonial de noche</i>. Fotografía personal.</li>
           <li>Miguel, Luis. <i>Busca una mujer</i>. WEA Latina, 1988. <i>Spotify</i>.</li>
-          <li>Do Ríe Mi. "Dale, dale, dale (La piñata)." <i>Canciones para el mes patrio</i>, 2023. <i>Spotify</i>.</li>
+          <li>Do Ríe Mi. «Dale, dale, dale (La piñata)». <i>Canciones para el mes patrio</i>, 2023. <i>Spotify</i>.</li>
           <li>«5 curiosidades del tamarindo». <i>Nueva Escuela Mexicana Digital</i>, Secretaría de Educación Pública, <a href="https://nuevaescuelamexicana.sep.gob.mx/contenido/recurso/5-curiosidades-del-tamarindo/">nuevaescuelamexicana.sep.gob.mx/contenido/recurso/5-curiosidades-del-tamarindo</a>.</li>
           <li>«Canel's». <i>Wikipedia</i>, <a href="https://en.wikipedia.org/wiki/Canel%27s">en.wikipedia.org/wiki/Canel%27s</a>.</li>
           <li>«De un pequeño taller en Guadalajara a gigante global: La historia y dueño de Dulces Vero». <i>Tus Buenas Noticias</i>, 18 mar. 2026, <a href="https://www.tusbuenasnoticias.com/noticias/economia/2026/03/18/58026-quien-es-el-actual-dueno-de-dulces-vero">tusbuenasnoticias.com</a>.</li>
@@ -91,7 +91,7 @@
     // Alphabetical order (Spanish rules, ignoring accents and quotes)
     document.querySelectorAll("[data-sort]").forEach((list) => {
       const coll = new Intl.Collator("es", { sensitivity: "base" });
-      const key = (li) => li.textContent.replace(/^["“'«\s]+/, "");
+      const key = (li) => li.textContent.replace(/^[\s"“«‘'¿¡]+/, "").replace(/^5 /, "cinco ");
       [...list.children].sort((a, b) => coll.compare(key(a), key(b))).forEach((li) => list.appendChild(li));
     });
   </script>
