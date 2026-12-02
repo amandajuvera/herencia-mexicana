@@ -115,37 +115,49 @@ p { max-width: 540px; }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-/* ============ Menú a pantalla completa ============ */
+/* ============ Menú desplegable (debajo del encabezado) ============ */
 .menu-overlay {
   position: fixed;
-  inset: 0;
-  z-index: 40;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 45;
   background: var(--bg);
-  display: grid;
-  place-items: center;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 24px rgba(31, 35, 51, 0.08);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
-.menu-overlay.open { opacity: 1; }
+.menu-overlay.open { opacity: 1; transform: none; }
 .menu-overlay[hidden] { display: none; }
-.menu-overlay ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-.menu-overlay a {
+.menu-overlay ol {
+  list-style: none;
+  margin: 0 auto;
+  padding: 1rem clamp(1.25rem, 4vw, 3rem);
+  max-width: var(--max);
   display: flex;
-  align-items: baseline;
-  gap: 1.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 4vw, 2.6rem);
-  text-decoration: none;
-  padding: 0.2rem 0;
-  transition: color 0.2s ease, transform 0.2s ease;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem clamp(1rem, 2vw, 1.75rem);
 }
-.menu-overlay a:hover { color: var(--accent); transform: translateX(6px); }
-.menu-overlay a[aria-current="page"] { color: var(--accent); }
-.menu-overlay .num {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+.menu-overlay a {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.menu-overlay a:hover { color: var(--accent); border-color: var(--accent); }
+.menu-overlay a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+.menu-overlay .num { display: none; }
+
+/* phones: one page per line */
+@media (max-width: 600px) {
+  .menu-overlay ol { flex-direction: column; align-items: flex-start; gap: 0; }
+  .menu-overlay a { font-size: 1.15rem; padding: 0.55rem 0; }
 }
 
 /* ============ Portada (inicio) ============ */

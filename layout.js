@@ -115,20 +115,22 @@ function openMenu() {
   requestAnimationFrame(() => menu.classList.add("open"));
   toggle.setAttribute("aria-expanded", "true");
   toggle.setAttribute("aria-label", "Cerrar menú");
-  document.body.style.overflow = "hidden";
   menu.querySelector("a").focus();
 }
 function closeMenu() {
   menu.classList.remove("open");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-label", "Abrir menú");
-  document.body.style.overflow = "";
   setTimeout(() => (menu.hidden = true), 300);
 }
 toggle.addEventListener("click", () =>
   toggle.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu()
 );
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+// click anywhere else on the page closes it
+document.addEventListener("click", (e) => {
+  if (!menu.hidden && !e.target.closest("#menu, .menu-toggle")) closeMenu();
+});
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !menu.hidden) { closeMenu(); toggle.focus(); }
 });
