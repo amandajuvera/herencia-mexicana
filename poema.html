@@ -47,83 +47,43 @@
       .poem-photos .polaroid { position: static; width: auto; }
     }
 
-    /* ================= Primera pantalla: el título congelado que se derrite =================
-       «Mi español está congelado» … «Mi español se está derritiendo» */
+    /* ================= Primera pantalla: cereal de letras flotando en la leche =================
+       «…la lista de ingredientes de mi cereal» / «la caricatura infantil de mi caja de cereal»
+       Las letras flotan y a veces forman palabras del poema en español, y luego se separan otra vez. */
     .sky {
       position: relative;
       height: max(520px, calc(100svh - var(--header-h)));
       overflow: hidden;
-      background: #e4e9ec;   /* azul grisáceo muy claro */
+      background: #f1ece2;   /* leche */
       display: grid;
       place-items: center;
       user-select: none;
       -webkit-user-select: none;
-      cursor: default;
+      touch-action: pan-y;
     }
     .sky-title {
       position: relative;
       text-align: center;
-      padding: 2.2rem 3rem 2.4rem;
       z-index: 2;
+      pointer-events: none;
+      padding: 1rem 1.5rem;
     }
-    .sky-title > * { position: relative; z-index: 1; }
-    @media (max-width: 600px) { .sky-title { padding: 1.6rem 1.4rem 1.8rem; margin-inline: 1.25rem; } }
     .sky-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 3; color: var(--muted); }
 
-    /* the block of ice: anchored at the bottom, it loses height as it melts */
-    .ice {
-      position: absolute !important;
-      left: 0; right: 0; bottom: 0;
-      height: calc(var(--left, 1) * 100%);
-      z-index: 2 !important;
-      border: 2px solid #1f2333;
-      border-radius: calc(10px + (1 - var(--left, 1)) * 26px) calc(10px + (1 - var(--left, 1)) * 30px) 10px 10px;
-      background: rgba(214, 228, 236, 0.55);
-      -webkit-backdrop-filter: blur(2.2px);
-              backdrop-filter: blur(2.2px);
-      pointer-events: none;
-    }
-    .ice::before, .ice::after {          /* shine streaks */
-      content: "";
+    .cereal {
       position: absolute;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 99px;
-      transform: rotate(-28deg);
-    }
-    .ice::before { left: 7%; top: 14%; width: 6px; height: min(60px, 40%); }
-    .ice::after  { left: calc(7% + 14px); top: 18%; width: 3px; height: min(26px, 18%); }
-    .ice[hidden-melted] { border-color: transparent; }
-
-    /* puddle under the ice */
-    .puddle {
-      position: absolute !important;
-      left: 50%;
-      bottom: -1.1rem;
-      width: calc(30% + (1 - var(--left, 1)) * 85%);
-      height: 1.1rem;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: rgba(206, 220, 228, 0.9);
-      border: 1.5px solid #1f2333;
-      opacity: calc(0.15 + (1 - var(--left, 1)) * 0.85);
-      z-index: 0 !important;
-    }
-    .drip {
-      position: absolute !important;
-      bottom: 0;
-      width: 10px; height: 14px;
-      margin-left: -5px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      background: #dfe9ef;
-      border: 1.5px solid #1f2333;
-      z-index: 3 !important;
+      left: 0; top: 0;
+      z-index: 1;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: var(--s, 30px);
+      line-height: 1;
+      color: var(--c, #d6b07a);
+      -webkit-text-stroke: 1.4px #1f2333;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 0 rgba(31, 35, 51, 0.12);
+      will-change: transform;
       pointer-events: none;
-      animation: drip 0.9s ease-in forwards;
-    }
-    @keyframes drip {
-      0%   { transform: translateY(-2px) scale(0.4); opacity: 0; }
-      25%  { transform: translateY(2px) scale(1); opacity: 1; }
-      100% { transform: translateY(1.3rem) scale(0.9); opacity: 0; }
     }
   </style>
 </head>
@@ -131,13 +91,11 @@
   <div data-include="header"></div>
 
   <main id="main">
-    <!-- ===== Primera pantalla: el título congelado se derrite («Mi español está congelado / se está derritiendo») ===== -->
-    <section class="sky" id="hielo" aria-label="El título congelado en un bloque de hielo que se derrite">
+    <!-- ===== Primera pantalla: cereal de letras en la leche («la lista de ingredientes de mi cereal») ===== -->
+    <section class="sky" id="cereal" aria-label="Cereal de letras flotando en la leche que a veces forma palabras en español">
       <div class="sky-title">
         <h1 class="page-title">Infantil</h1>
         <p class="page-sub">Un poema a mi español · Amanda Juvera</p>
-        <div class="ice" aria-hidden="true"></div>
-        <div class="puddle" aria-hidden="true"></div>
       </div>
       <a href="#poema" class="scroll-cue sky-cue" aria-label="Ir al poema">↓</a>
     </section>
@@ -226,47 +184,141 @@
   <div data-include="pager"></div>
   <div data-include="footer"></div>
   <script>
-    // The ice melts by itself; hovering or holding on it melts it faster.
-    // When it is all melted, it freezes again and starts over.
+    // Alphabet cereal floating in milk. Your mouse (or finger) stirs it.
+    // Every few seconds some letters drift together to spell a word from the poem,
+    // stay for a moment, and float apart again.
     (() => {
-      const scene = document.getElementById("hielo");
-      const box = scene.querySelector(".sky-title");
-      const ice = box.querySelector(".ice");
+      const bowl = document.getElementById("cereal");
+      const title = bowl.querySelector(".sky-title");
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const set = (v) => box.style.setProperty("--left", v.toFixed(4));
-      if (reduce) { set(0.55); return; }
+      const WORDS = ["mamá", "papá", "abuelos", "nubes", "flores", "bruja", "español"];
+      const COLORS = ["#d6b07a", "#cfa266", "#dfbf8e", "#c99657"];
+      const small = () => bowl.clientWidth < 600;
 
-      const MELT_SECONDS = 22;     // time to melt with no help
-      let left = 1, fast = false, phase = "melt", hold = 0, last = performance.now(), dripAt = 0;
+      // enough pieces to spell any word, plus extra random letters
+      const ABC = "abcdefghijlmnopqrstuvyz";
+      let chars = WORDS.join("").split("");
+      const extra = small() ? 0 : 8;
+      for (let i = 0; i < extra; i++) chars.push(ABC[Math.floor(Math.random() * ABC.length)]);
+      if (small()) chars = chars.filter((_, i) => i % 2 === 0).concat("mamápapánubes".split(""));
 
-      scene.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") fast = true; });
-      scene.addEventListener("pointerleave", () => { fast = false; });
-      scene.addEventListener("pointerdown", () => { fast = true; });
-      scene.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") fast = false; });
+      let W = bowl.clientWidth, H = bowl.clientHeight, box;
+      const measure = () => {
+        W = bowl.clientWidth; H = bowl.clientHeight;
+        const b = bowl.getBoundingClientRect(), t = title.getBoundingClientRect();
+        box = { l: t.left - b.left - 20, r: t.right - b.left + 20, t: t.top - b.top - 14, b: t.bottom - b.top + 14 };
+      };
+      measure();
+      addEventListener("resize", measure);
 
-      function drip() {
-        const d = document.createElement("span");
-        d.className = "drip";
-        d.style.left = (12 + Math.random() * 76) + "%";
-        box.appendChild(d);
-        d.addEventListener("animationend", () => d.remove());
+      const pieces = chars.map((ch) => {
+        const el = document.createElement("span");
+        el.className = "cereal";
+        el.textContent = ch;
+        el.setAttribute("aria-hidden", "true");
+        el.style.setProperty("--c", COLORS[Math.floor(Math.random() * COLORS.length)]);
+        el.style.setProperty("--s", (small() ? 20 : 26) + Math.random() * 8 + "px");
+        bowl.appendChild(el);
+        let x, y;
+        do { x = Math.random() * (W - 40) + 10; y = Math.random() * (H - 60) + 10; }
+        while (x > box.l - 20 && x < box.r && y > box.t - 30 && y < box.b);
+        return { el, ch, x, y, vx: 0, vy: 0, a: Math.random() * 60 - 30, va: 0,
+                 phase: Math.random() * 6.28, target: null };
+      });
+
+      const draw = (p) => { p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.a}deg)`; };
+      pieces.forEach(draw);
+      if (reduce) return;
+
+      // stirring
+      let mx = -999, my = -999, mvx = 0, mvy = 0, lastMove = 0;
+      const move = (e) => {
+        const b = bowl.getBoundingClientRect(), nx = e.clientX - b.left, ny = e.clientY - b.top;
+        if (mx > -999) { mvx = nx - mx; mvy = ny - my; }
+        mx = nx; my = ny; lastMove = performance.now();
+      };
+      bowl.addEventListener("pointermove", move);
+      bowl.addEventListener("pointerdown", move);
+      bowl.addEventListener("pointerleave", () => { mx = my = -999; });
+
+      // spelling words
+      let wordAt = performance.now() + 2500, releaseAt = 0, spelled = [];
+      function spell() {
+        const words = WORDS.filter((w) => !small() || w.length <= 6);
+        const word = words[Math.floor(Math.random() * words.length)];
+        const gap = 3;
+        // pick the pieces first, so we can measure the real word width
+        const used = new Set(), picks = [];
+        for (const ch of word) {
+          let best = null, bd = Infinity;
+          for (const p of pieces) {
+            if (p.ch !== ch || used.has(p)) continue;
+            const d = Math.hypot(p.x - W / 2, p.y - H / 2);
+            if (d < bd) { bd = d; best = p; }
+          }
+          if (best) { used.add(best); picks.push(best); }
+        }
+        const width = picks.reduce((s, p) => s + p.el.offsetWidth + gap, 0);
+        // a spot above or below the title
+        const above = Math.random() < 0.5 && box.t > 90;
+        const cy = above ? Math.max(30, box.t - 50 - Math.random() * Math.max(0, box.t - 110))
+                         : Math.min(H - 80, box.b + 30 + Math.random() * Math.max(0, H - box.b - 130));
+        const cx = Math.max(16, Math.min(W - width - 16, W / 2 - width / 2 + (Math.random() - 0.5) * W * 0.4));
+        spelled = [];
+        let x = cx;
+        picks.forEach((p, i) => {
+          p.target = { x, y: cy + Math.sin(i * 0.9) * 3 };
+          x += p.el.offsetWidth + gap;
+          spelled.push(p);
+        });
       }
 
+      let last = performance.now();
       function tick(now) {
-        const dt = Math.min(0.05, (now - last) / 1000); last = now;
-        if (phase === "melt") {
-          left -= dt / MELT_SECONDS * (fast ? 4 : 1);
-          if (now > dripAt) { drip(); dripAt = now + (fast ? 140 : 450) + Math.random() * 400; }
-          if (left <= 0) { left = 0; phase = "melted"; hold = 0; }
-        } else if (phase === "melted") {
-          hold += dt;
-          if (hold > 3) phase = "freeze";
-        } else {                        // freeze again
-          left += dt / 1.6;
-          if (left >= 1) { left = 1; phase = "melt"; }
+        const f = Math.min(3, (now - last) / 16.67); last = now;
+        if (!spelled.length && now > wordAt) { spell(); releaseAt = now + 5200; }
+        if (spelled.length && now > releaseAt) {
+          spelled.forEach((p) => { p.target = null; p.vx += (Math.random() - 0.5) * 1.2; p.vy += (Math.random() - 0.5) * 1.2; });
+          spelled = []; wordAt = now + 3500 + Math.random() * 2500;
         }
-        ice.style.visibility = left < 0.01 ? "hidden" : "visible";
-        set(left);
+        const stirring = now - lastMove < 120;
+        for (const p of pieces) {
+          if (p.target) {
+            p.vx += (p.target.x - p.x) * 0.012 * f;
+            p.vy += (p.target.y - p.y) * 0.012 * f;
+            p.va += (0 - p.a) * 0.01 * f;
+          } else {
+            // gentle bobbing in the milk
+            p.phase += 0.01 * f;
+            p.vx += Math.cos(p.phase) * 0.006 * f;
+            p.vy += Math.sin(p.phase * 1.3) * 0.006 * f;
+            p.va += Math.sin(p.phase) * 0.004 * f;
+          }
+          // the spoon: push and drag nearby letters
+          if (mx > -999) {
+            const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+            if (d < 90 && d > 0.1) {
+              const k = (1 - d / 90);
+              p.vx += (dx / d) * k * 0.9 * f + (stirring ? mvx * k * 0.06 : 0);
+              p.vy += (dy / d) * k * 0.9 * f + (stirring ? mvy * k * 0.06 : 0);
+              p.va += (Math.random() - 0.5) * k * 2;
+            }
+          }
+          // stay out of the title
+          if (!p.target && p.x > box.l - 24 && p.x < box.r && p.y > box.t - 34 && p.y < box.b) {
+            const cxB = (box.l + box.r) / 2, cyB = (box.t + box.b) / 2;
+            p.vx += Math.sign(p.x - cxB) * 0.08 * f;
+            p.vy += Math.sign(p.y - cyB) * 0.25 * f;
+          }
+          // walls
+          if (p.x < 6) p.vx += 0.3 * f; if (p.x > W - 34) p.vx -= 0.3 * f;
+          if (p.y < 6) p.vy += 0.3 * f; if (p.y > H - 44) p.vy -= 0.3 * f;
+          const damp = Math.pow(p.target ? 0.86 : 0.94, f);
+          p.vx *= damp; p.vy *= damp; p.va *= Math.pow(0.9, f);
+          p.x += p.vx * f; p.y += p.vy * f; p.a += p.va * f;
+          draw(p);
+        }
+        mvx *= 0.8; mvy *= 0.8;
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
