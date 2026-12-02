@@ -9,7 +9,8 @@
   const eject = document.getElementById("eject");
 
   const ALBUM = "spotify:album:6JSqwckfTYWbJj4R1fdOOo";   // Busca Una Mujer (1988)
-  const REST = { x: 960, y: 650 };     // where the CD sits on the dash (scene units)
+  // where the CD sits on the dash (scene units); on phones it sits under the stereo so it stays on screen
+  const REST = matchMedia("(max-aspect-ratio: 1/1)").matches ? { x: 760, y: 640 } : { x: 960, y: 625 };
   const SLOT = { x: 630, y: 444 };     // the CD slot
   const SLOT_ZONE = { l: 470, r: 790, t: 395, b: 530 };
 
@@ -138,7 +139,7 @@
   disc.addEventListener("click", () => {
     if (justDragged || inside) return;
     if (spotify) spotify.play();          // start audio during the click itself
-    const from = { left: disc.style.left || "80%", top: disc.style.top || "85.53%" };
+    const from = { left: disc.style.left || "80%", top: disc.style.top || "82.24%" };
     place(SLOT);
     disc.animate([from, { left: disc.style.left, top: disc.style.top }], { duration: 400, easing: "ease-in-out" })
       .finished.then(insert);
