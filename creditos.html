@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796238405">
+  <link rel="stylesheet" href="styles.css?v=1796238821">
   <style>
     .thanks-list {
       list-style: none;
@@ -31,19 +31,140 @@
       overflow-wrap: anywhere;
     }
     .works-cited li a { color: var(--accent); }
+
+    /* ===== Primera pantalla: sobres de agradecimiento ===== */
+    .thanks-hero {
+      position: relative;
+      height: max(540px, calc(100svh - var(--header-h)));
+      overflow: hidden;
+      background: #e4e8dd;   /* verde salvia claro */
+    }
+    .thanks-title {
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .thanks-cue { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 1rem; z-index: 3; color: var(--muted); }
+    .env-spot { position: absolute; z-index: 2; }
+    .env {
+      position: relative;
+      width: clamp(130px, 15vw, 190px);
+      aspect-ratio: 3 / 2;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      animation: bob 4s ease-in-out infinite alternate;
+      animation-delay: var(--d, 0s);
+      perspective: 600px;
+    }
+    @keyframes bob { from { transform: translateY(-6px) rotate(-2deg); } to { transform: translateY(6px) rotate(2deg); } }
+    .env-back {
+      position: absolute; inset: 0;
+      background: #e9dfcd;
+      border: 1.5px solid #1f2333;
+      border-radius: 4px;
+    }
+    .card {
+      position: absolute;
+      left: 7%; right: 7%; top: 6%; height: 86%;
+      background: #fbfaf7;
+      border: 1.5px solid #1f2333;
+      border-radius: 3px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+      line-height: 1.3;
+      color: var(--ink);
+      transition: transform 0.5s ease 0.15s, opacity 0.2s ease 0.15s;
+      opacity: 0;
+      z-index: 1;
+    }
+    .card small { display: block; font-family: var(--font-sans); font-size: 0.7em; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+    .env-front { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; }
+    .env-name {
+      position: absolute; left: 0; right: 0; bottom: 10%;
+      z-index: 3;
+      font-family: var(--font-serif);
+      font-size: clamp(0.8rem, 1.1vw, 1rem);
+      color: var(--ink);
+    }
+    .flap {
+      position: absolute; left: 0; top: 0; width: 100%; height: 62%;
+      z-index: 4;
+      transform-origin: 50% 0;
+      transition: transform 0.4s ease, z-index 0s 0.2s;
+      overflow: visible;
+    }
+    .env.open .flap { transform: rotateX(180deg); z-index: 0; }
+    .env.open .card { transform: translateY(-72%); opacity: 1; }
+    .env:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+    @media (prefers-reduced-motion: reduce) { .env { animation: none; } }
   </style>
 </head>
 <body>
   <div data-include="header"></div>
 
   <main id="main">
-    <header class="page-hero">
-      <h1 class="page-title">Agradecimientos</h1>
-      <p class="page-sub">y créditos de los recursos</p>
-    </header>
+    <!-- ===== Sobres de agradecimiento: haz clic para abrirlos ===== -->
+    <section class="thanks-hero" aria-label="Sobres de agradecimiento">
+      <div class="env-spot" style="left:12%; top:16%">
+        <button class="env" style="--d:0s" aria-label="Abrir el sobre para Mamá" aria-pressed="false">
+          <span class="env-back"></span>
+          <span class="card"><span><small>¡Gracias!</small>Idali Juvera</span></span>
+          <svg class="env-front" viewBox="0 0 180 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 40 L90 86 L179 40 V119 H1 Z" fill="#f6efe4" stroke="#1f2333" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <rect x="146" y="92" width="22" height="18" fill="#56693f" stroke="#1f2333" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="env-name">Mamá</span>
+          <svg class="flap" viewBox="0 0 180 74" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 1 L90 72 L179 1 Z" fill="#efe6d6" stroke="#1f2333" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </button>
+      </div>
+      <div class="env-spot" style="right:12%; top:24%">
+        <button class="env" style="--d:-1.3s" aria-label="Abrir el sobre para Papá" aria-pressed="false">
+          <span class="env-back"></span>
+          <span class="card"><span><small>¡Gracias!</small>Guillermo Juvera</span></span>
+          <svg class="env-front" viewBox="0 0 180 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 40 L90 86 L179 40 V119 H1 Z" fill="#f6efe4" stroke="#1f2333" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <rect x="146" y="92" width="22" height="18" fill="#56693f" stroke="#1f2333" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="env-name">Papá</span>
+          <svg class="flap" viewBox="0 0 180 74" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 1 L90 72 L179 1 Z" fill="#efe6d6" stroke="#1f2333" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </button>
+      </div>
+      <div class="env-spot" style="left:50%; bottom:13%; transform:translateX(-50%)">
+        <button class="env" style="--d:-2.6s" aria-label="Abrir el sobre para Prof. Calixto" aria-pressed="false">
+          <span class="env-back"></span>
+          <span class="card"><span><small>¡Gracias!</small>Tatiana Calixto</span></span>
+          <svg class="env-front" viewBox="0 0 180 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 40 L90 86 L179 40 V119 H1 Z" fill="#f6efe4" stroke="#1f2333" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <rect x="146" y="92" width="22" height="18" fill="#56693f" stroke="#1f2333" stroke-width="1" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="env-name">Prof. Calixto</span>
+          <svg class="flap" viewBox="0 0 180 74" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 1 L90 72 L179 1 Z" fill="#efe6d6" stroke="#1f2333" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </button>
+      </div>
+      <div class="thanks-title">
+        <h1 class="page-title">Agradecimientos</h1>
+        <p class="page-sub">y créditos de los recursos</p>
+      </div>
+      <a href="#gracias" class="scroll-cue thanks-cue" aria-label="Ir a los agradecimientos">↓</a>
+    </section>
 
     <!-- ===== Agradecimientos ===== -->
-    <section class="block alt">
+    <section class="block alt" id="gracias">
       <div class="narrow">
         <ul class="thanks-list">
           <li><strong>Idali Juvera</strong><span>Mi mamá</span></li>
@@ -97,6 +218,14 @@
 
   <div data-include="pager"></div>
   <div data-include="footer"></div>
+  <script>
+    document.querySelectorAll(".env").forEach((e) =>
+      e.addEventListener("click", () => {
+        const open = e.classList.toggle("open");
+        e.setAttribute("aria-pressed", String(open));
+      })
+    );
+  </script>
   <script src="layout.js?v=1796232679"></script>
   <script>
     // Alphabetical order (Spanish rules, ignoring accents and quotes)

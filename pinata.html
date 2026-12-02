@@ -7,13 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796238405">
+  <link rel="stylesheet" href="styles.css?v=1796238821">
   <style>
     /* ===== Fiesta: the whole first screen is the party ===== */
     .party {
       position: relative;
       height: max(560px, calc(100svh - var(--header-h)));
       overflow: hidden;
+      background: #ece4d6;   /* pared del patio */
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
@@ -54,11 +55,17 @@
 
     /* floor + controls */
     /* invisible floor where the candy lands */
+    /* piso de piedra del patio, donde caen los dulces */
     .party-floor {
       position: absolute;
       left: 0; right: 0; bottom: 0;
       height: 70px;
       pointer-events: none;
+      border-top: 1.5px solid #1f2333;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 79px, rgba(31,35,51,.18) 79px 80px),
+        linear-gradient(to bottom, transparent 34px, rgba(31,35,51,.18) 34px 35px, transparent 35px),
+        #d6cab8;
     }
     /* small Spotify player in the corner of the party */
     .party-player {

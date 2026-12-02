@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=1796238405">
+  <link rel="stylesheet" href="styles.css?v=1796238821">
   <style>
     /* ================= Album theme (Busca una mujer, 1988) =================
        Bright white, driftwood tan, stone blue-gray and bold black type. */
@@ -114,15 +114,15 @@
       width: calc(40 / 1200 * 100%);
       height: calc(26 / 760 * 100%);
       z-index: 2;
-      border: 1px solid #4a4a55;
+      border: 1px solid #4b5570;
       border-radius: 4px;
-      background: #1c1c22;
-      color: #cfd2da;
+      background: #2c3550;
+      color: #f4f2ee;
       font-size: clamp(7px, 1vw, 12px);
       cursor: pointer;
       padding: 0;
     }
-    .eject:hover { background: #26262e; }
+    .eject:hover { background: #3a4565; }
 
     /* the CD you pick up */
     .disc {
@@ -223,91 +223,35 @@
     <section class="car-wrap" aria-label="Pon el CD en el carro">
       <div class="car" id="car">
 
-        <!-- back layer: sky, road, dashboard, stereo -->
+        <!-- back layer: windshield view, dashboard, stereo (simple drawn style) -->
         <svg viewBox="0 0 1200 760" aria-hidden="true">
           <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#a9bccb"/>
-              <stop offset="0.45" stop-color="#cdd8e0"/>
-              <stop offset="0.75" stop-color="#e8ecee"/>
-              <stop offset="1" stop-color="#f4f2ee"/>
-            </linearGradient>
-            <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#a8835c"/>
-              <stop offset="1" stop-color="#7a5a3c"/>
-            </linearGradient>
             <clipPath id="windshield">
-              <path d="M90 60 Q600 18 1110 60 L1160 400 L40 400 Z"/>
+              <path d="M90 60 Q600 30 1110 60 L1150 390 L50 390 Z"/>
             </clipPath>
           </defs>
-
-          <!-- car body / roof -->
           <rect width="1200" height="760" fill="#f4f2ee"/>
 
-          <!-- the view through the windshield -->
+          <!-- the view: pale sky, soft hills, the road -->
           <g clip-path="url(#windshield)">
-            <rect width="1200" height="400" fill="url(#sky)"/>
-            <!-- hazy sun -->
-            <circle cx="930" cy="115" r="60" fill="#ffffff" opacity=".55"/>
-            <circle cx="930" cy="115" r="30" fill="#ffffff" opacity=".9"/>
-            <!-- the sea -->
-            <rect y="262" width="1200" height="140" fill="#7d97a8"/>
-            <path d="M0 262 H1200" stroke="#e9eef1" stroke-width="2" opacity=".7"/>
-            <g stroke="#e9eef1" stroke-width="2" opacity=".5" stroke-linecap="round">
-              <path class="wave" d="M90 284 h40 M300 300 h60 M840 290 h50 M1010 306 h40 M180 330 h50 M960 340 h60"/>
-            </g>
-            <!-- sandy cliffs on both sides -->
-            <path d="M0 230 L140 245 L260 290 L380 300 L440 400 L0 400 Z" fill="#b58f66"/>
-            <path d="M0 260 L120 270 L230 310 L330 330 L400 400 L0 400 Z" fill="#9c7752"/>
-            <path d="M1200 220 L1060 238 L940 280 L830 296 L770 400 L1200 400 Z" fill="#b58f66"/>
-            <path d="M1200 250 L1080 266 L980 300 L880 324 L820 400 L1200 400 Z" fill="#9c7752"/>
-            <!-- driftwood post -->
-            <path d="M1090 400 L1100 300 L1112 302 L1108 400 Z" fill="#7a5c40"/>
-            <!-- road -->
-            <path d="M585 290 L615 290 L1000 400 L200 400 Z" fill="#8f8b84"/>
-            <path d="M585 290 L200 400 M615 290 L1000 400" stroke="#ece7de" stroke-width="3"/>
-            <path class="road-dash" d="M600 292 L600 400" stroke="#ffffff" stroke-width="5" stroke-dasharray="18 12"/>
+            <rect width="1200" height="400" fill="#e9edf0"/>
+            <circle cx="930" cy="120" r="34" fill="#f6efe4" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M0 300 Q200 230 420 290 Q620 330 820 270 Q1000 220 1200 280 V400 H0 Z" fill="#a9b896" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M585 292 L615 292 L960 400 L240 400 Z" fill="#cbbfae" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
+            <path class="road-dash" d="M600 296 L600 400" stroke="#f6efe4" stroke-width="5" stroke-dasharray="18 12"/>
           </g>
-          <!-- windshield edge -->
-          <path d="M90 60 Q600 18 1110 60 L1160 400 L40 400 Z" fill="none" stroke="#2b241e" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M90 60 Q600 30 1110 60 L1150 390 L50 390 Z" fill="none" stroke="#1f2333" stroke-width="3" stroke-linejoin="round"/>
 
           <!-- dashboard -->
-          <path d="M0 400 Q600 335 1200 400 L1200 760 L0 760 Z" fill="url(#dash)"/>
-          <path d="M0 400 Q600 335 1200 400" fill="none" stroke="#c9a77f" stroke-width="2"/>
-
-          <!-- gauges -->
-          <g fill="#f4f1ec" stroke="#2b1f16" stroke-width="3">
-            <circle cx="225" cy="505" r="52"/><circle cx="375" cy="505" r="52"/>
-          </g>
-          <g stroke="#2b1f16" stroke-width="3" stroke-linecap="round">
-            <path d="M225 505 L195 478"/><path d="M375 505 L398 474"/>
-          </g>
-
-          <!-- dashboard screen bezel -->
-          <rect x="796" y="400" width="318" height="160" rx="12" fill="#1b1612" stroke="#3d2c1e" stroke-width="2"/>
+          <path d="M0 410 Q600 360 1200 410 L1200 760 L0 760 Z" fill="#b8a48c" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
 
           <!-- stereo -->
-          <rect x="480" y="420" width="300" height="148" rx="10" fill="#0c0c0f" stroke="#3a3a44" stroke-width="2"/>
-          <rect x="520" y="440" width="220" height="8" rx="4" fill="#000" stroke="#44444e"/>
-          <rect x="520" y="465" width="220" height="46" rx="4" fill="#0b1220" stroke="#22283a"/>
-          <g fill="#1a1a20" stroke="#3a3a44">
-            <rect x="540" y="522" width="20" height="22" rx="3"/><rect x="566" y="522" width="20" height="22" rx="3"/>
-            <rect x="592" y="522" width="20" height="22" rx="3"/><rect x="618" y="522" width="20" height="22" rx="3"/>
-            <rect x="644" y="522" width="20" height="22" rx="3"/><rect x="670" y="522" width="20" height="22" rx="3"/>
-          </g>
-          <g fill="#9aa3b5" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">
-            <text x="550" y="537">1</text><text x="576" y="537">2</text><text x="602" y="537">3</text>
-            <text x="628" y="537">4</text><text x="654" y="537">5</text><text x="680" y="537">6</text>
-          </g>
-          <g fill="#202027" stroke="#55555f" stroke-width="2">
-            <circle cx="503" cy="490" r="14"/><circle cx="757" cy="490" r="14"/>
-          </g>
+          <rect x="480" y="420" width="300" height="140" rx="10" fill="#1f2333" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="520" y="440" width="220" height="8" rx="4" fill="#0f1120"/>
+          <rect x="520" y="465" width="220" height="46" rx="4" fill="#2c3550"/>
 
-          <!-- steering wheel -->
-          <circle cx="300" cy="700" r="240" fill="none" stroke="#2b1f16" stroke-width="34"/>
-          <circle cx="300" cy="700" r="240" fill="none" stroke="#4a3a2c" stroke-width="2"/>
-          <path d="M80 700 H230 M370 700 H520 M300 760 V770" stroke="#2b1f16" stroke-width="30"/>
-          <circle cx="300" cy="700" r="64" fill="#2b1f16" stroke="#4a3a2c" stroke-width="2"/>
+          <!-- screen -->
+          <rect x="796" y="400" width="318" height="160" rx="12" fill="#1f2333" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
         </svg>
 
         <div class="car-title">
@@ -322,20 +266,6 @@
         <div class="lcd" id="lcd" aria-live="polite"><span>SIN DISCO</span></div>
         <button class="eject" id="eject" aria-label="Sacar el CD">⏏</button>
 
-        <!-- front layer: rear-view mirror with a rosary -->
-        <svg class="front" viewBox="0 0 1200 760" aria-hidden="true">
-          <path d="M600 18 V52" stroke="#000" stroke-width="8"/>
-          <rect x="520" y="50" width="160" height="44" rx="12" fill="#141418" stroke="#2c2c34" stroke-width="2"/>
-          <rect x="530" y="58" width="140" height="28" rx="8" fill="#232136"/>
-          <g fill="#5e452f">
-            <circle cx="592" cy="104" r="3"/><circle cx="588" cy="116" r="3"/><circle cx="586" cy="128" r="3"/>
-            <circle cx="588" cy="140" r="3"/><circle cx="592" cy="152" r="3"/><circle cx="598" cy="162" r="3"/>
-            <circle cx="608" cy="104" r="3"/><circle cx="612" cy="116" r="3"/><circle cx="614" cy="128" r="3"/>
-            <circle cx="612" cy="140" r="3"/><circle cx="608" cy="152" r="3"/><circle cx="602" cy="162" r="3"/>
-            <circle cx="600" cy="174" r="3"/>
-          </g>
-          <path d="M600 180 V204 M592 188 H608" stroke="#5e452f" stroke-width="3" stroke-linecap="round"/>
-        </svg>
 
         <button class="disc" id="disc" aria-label="CD Busca una mujer: ponlo en el estéreo"></button>
       </div>
