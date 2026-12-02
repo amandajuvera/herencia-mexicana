@@ -17,10 +17,9 @@
     /* ================= The car (first screen) ================= */
     .car-wrap {
       position: relative;
-      height: max(480px, calc(100svh - var(--header-h)));
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-height: max(520px, calc(100svh - var(--header-h)));
+      display: grid;
+      place-items: center;
       background: var(--bg);
       overflow: hidden;
       user-select: none;
@@ -29,11 +28,8 @@
     /* Everything inside .car is placed in % of a 1200 × 760 scene */
     .car {
       position: relative;
-      /* cover the whole first screen, like sitting in the car */
-      width: min(100%, calc(max(480px, 100svh - var(--header-h)) * 1200 / 760));
+      width: min(80%, calc((100svh - var(--header-h)) * 0.8 * 1200 / 760)); container-type: inline-size;
       aspect-ratio: 1200 / 760;
-      flex: none;
-      container-type: inline-size;
     }
     .car > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .car .front { pointer-events: none; z-index: 3; }
@@ -45,15 +41,15 @@
     .car-title {
       position: absolute;
       left: 0; right: 0;
-      top: 9%;
+      top: 16%;
       text-align: center;
       color: #1b1a18;
       z-index: 1;
       pointer-events: none;
       transition: opacity 0.6s ease;
     }
-    .car-title .page-title { font-size: clamp(1.6rem, 5.5cqw, 4.2rem); color: var(--ink); text-shadow: 0 0 24px rgba(244, 242, 238, 0.9); }
-    .car-title .page-sub { color: #3d4152; font-size: clamp(0.75rem, 1.7cqw, 1.2rem); text-shadow: 0 0 12px rgba(244, 242, 238, 0.9); }
+    .car-title .page-title { font-size: clamp(1.4rem, 5cqw, 3.8rem); color: var(--ink); text-shadow: 0 0 24px rgba(244, 242, 238, 0.9); }
+    .car-title .page-sub { color: #3d4152; font-size: clamp(0.7rem, 1.6cqw, 1.1rem); text-shadow: 0 0 12px rgba(244, 242, 238, 0.9); }
 
     /* the music video shows up in the windshield */
     /* small dashboard screen where the song plays */
@@ -132,7 +128,7 @@
     .disc {
       position: absolute;
       left: calc(960 / 1200 * 100%);
-      top: calc(625 / 760 * 100%);
+      top: calc(650 / 760 * 100%);
       width: calc(140 / 1200 * 100%);
       aspect-ratio: 1;
       transform: translate(-50%, -50%);
@@ -168,8 +164,8 @@
       .road-dash { animation: none; }
     }
     @media (max-aspect-ratio: 1/1) {
-      .car-wrap { height: auto; padding: 2rem 0; }
-      .car { width: 100%; }
+      .car-wrap { min-height: 0; padding: 2rem 0 3rem; }
+      .car { width: 92%; }
     }
 
     /* ================= Below the car ================= */
@@ -231,7 +227,7 @@
         <svg viewBox="0 0 1200 760" aria-hidden="true">
           <defs>
             <clipPath id="windshield">
-              <path d="M40 30 Q600 0 1160 30 L1200 390 L0 390 Z"/>
+              <path d="M90 60 Q600 30 1110 60 L1150 390 L50 390 Z"/>
             </clipPath>
           </defs>
           <rect width="1200" height="760" fill="#7b7d82"/>
@@ -239,12 +235,12 @@
           <!-- the view: pale sky, soft hills, the road -->
           <g clip-path="url(#windshield)">
             <rect width="1200" height="400" fill="#e9edf0"/>
-            <circle cx="1010" cy="170" r="30" fill="#f6efe4" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="930" cy="120" r="34" fill="#f6efe4" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
             <path d="M0 300 Q200 230 420 290 Q620 330 820 270 Q1000 220 1200 280 V400 H0 Z" fill="#a9b896" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
             <path d="M585 292 L615 292 L960 400 L240 400 Z" fill="#cbbfae" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
             <path class="road-dash" d="M600 296 L600 400" stroke="#f6efe4" stroke-width="5" stroke-dasharray="18 12"/>
           </g>
-          <path d="M40 30 Q600 0 1160 30 L1200 390 L0 390 Z" fill="none" stroke="#1f2333" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M90 60 Q600 30 1110 60 L1150 390 L50 390 Z" fill="none" stroke="#1f2333" stroke-width="3" stroke-linejoin="round"/>
 
           <!-- dashboard -->
           <path d="M0 410 Q600 360 1200 410 L1200 760 L0 760 Z" fill="#b8a48c" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
@@ -256,17 +252,6 @@
 
           <!-- screen -->
           <rect x="796" y="400" width="318" height="160" rx="12" fill="#1f2333" stroke="#1f2333" stroke-width="2" stroke-linejoin="round"/>
-
-          <!-- steering wheel -->
-          <g stroke-linejoin="round">
-            <circle cx="220" cy="760" r="160" fill="none" stroke="#5f6166" stroke-width="22"/>
-            <circle cx="220" cy="760" r="171" fill="none" stroke="#1f2333" stroke-width="2"/>
-            <circle cx="220" cy="760" r="149" fill="none" stroke="#1f2333" stroke-width="2"/>
-            <path d="M71 745 H172 M268 745 H369" stroke="#5f6166" stroke-width="18"/>
-            <path d="M71 736 H172 M71 754 H172 M268 736 H369 M268 754 H369" stroke="#1f2333" stroke-width="2"/>
-            <circle cx="220" cy="748" r="44" fill="#5f6166" stroke="#1f2333" stroke-width="2"/>
-            <circle cx="220" cy="748" r="13" fill="#b8a48c" stroke="#1f2333" stroke-width="2"/>
-          </g>
         </svg>
 
         <div class="car-title">
@@ -341,7 +326,7 @@
   <div data-include="pager"></div>
   <div data-include="footer"></div>
   <script src="layout.js?v=1796232679"></script>
-  <script src="car.js?v=1796241830"></script>
+  <script src="car.js?v=1796242115"></script>
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
