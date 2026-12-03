@@ -489,3 +489,6 @@ figcaption {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* self-hosted video */
+.video-file { display: block; width: 100%; height: auto; border-radius: 10px; background: #1f2333; margin-top: 1rem; }
