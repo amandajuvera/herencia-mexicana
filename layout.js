@@ -1,3 +1,5 @@
+// ?solo=1 shows only the first screen (title + animation), for embedding in Google Sites
+if (new URLSearchParams(location.search).has("solo")) document.documentElement.classList.add("solo");
 /* =========================================================
    layout.js — header, menu, prev/next and footer for every page.
    Edit the lists here once and every page updates.

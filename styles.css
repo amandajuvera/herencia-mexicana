@@ -492,3 +492,9 @@ figcaption {
 
 /* self-hosted video */
 .video-file { display: block; width: 100%; height: auto; border-radius: 10px; background: #1f2333; margin-top: 1rem; }
+
+/* ?solo=1 : only the title + animation (used inside the Google Sites version) */
+html.solo { --header-h: 0px; }
+html.solo [data-include], html.solo .site-header, html.solo header, html.solo footer,
+html.solo main > section:not(:first-child), html.solo .scroll-cue { display: none !important; }
+html.solo body { overflow-x: hidden; }
