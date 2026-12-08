@@ -496,5 +496,5 @@ figcaption {
 /* ?solo=1 : only the title + animation (used inside the Google Sites version) */
 html.solo { --header-h: 0px; }
 html.solo [data-include], html.solo .site-header, html.solo header, html.solo footer,
-html.solo main > section:not(:first-child), html.solo .scroll-cue { display: none !important; }
+html.solo main > section:not(:first-child), html.solo .scroll-cue, html.solo .pager, html.solo .skip-link, html.solo .menu-overlay, html.solo .site-footer { display: none !important; }
 html.solo body { overflow-x: hidden; }
